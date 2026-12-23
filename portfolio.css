@@ -89,6 +89,7 @@ h2 { font-size: clamp(24px, 2.1vw, 30px); font-weight: 580; line-height: 1.25; l
 .more h2 { margin-bottom: 28px }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5% }
 article { display: flex; align-items: center; gap: 6%; padding-top: 25px; border-top: 1px solid var(--rule) }
+article > div { align-self: flex-start }
 article svg { width: 20%; flex-shrink: 0; color: var(--mint); fill: none }
 article:last-child svg, article:last-child .label { color: var(--gold) }
 article .label { font-size: 12px }
