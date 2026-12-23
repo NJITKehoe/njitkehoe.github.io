@@ -1,27 +1,27 @@
-# OctaveVU-Q Studio
+# Research portfolio
 
-## [Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/)
+**[Open the research portfolio](https://njitkehoe.github.io/)**
 
-**Can a stereo mix sound wider while the voice stays centered?** Listen to the same 20 seconds of piano, bass and drums in four versions. Press **Play** and switch between **Direct**, **Wide**, **Room** and **Adaptive**. The browser loads 21 MB of pre-rendered audio on first play. No installation is required.
+These four projects explore how to test what we hear, share computing resources, evaluate AI-generated ideas and trace environmental data to its source.
 
-[Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [Open the listening guide](https://njitkehoe.github.io/OctaveVU-Q/OctaveVU-Q-Listening-Room.html) · [Explore the research portfolio](https://njitkehoe.github.io/)
+## OctaveVU-Q Studio
 
-[![Launch the listening site. Windows Studio shows two VU meters and an octave spectrum.](OctaveVU-Q/images/Monitor.png)](https://njitkehoe.github.io/OctaveVU-Q/)
+Can a stereo mix sound wider while the voice stays centered? Compare four versions of a short instrumental recording, then try a blind listening test. The question about vocals remains open.
 
-*Windows Studio 2.2 Alpha 5 in Monitor mode. Select the image to open the browser demonstration.*
+[Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/) · [Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [See screenshots and research notes](OctaveVU-Q/README.md)
 
-## What reaches the speakers?
+## HOOLIGAN
 
-In **Monitor**, Studio reads a copy of the audio. The meters move while playback stays unchanged. To hear processing on Windows, route the player through Studio in **Process** mode and send its return to the speakers. The [VB-Audio Matrix Coconut walkthrough](https://njitkehoe.github.io/OctaveVU-Q/#signal) shows both routes.
+Can a single workstation and a data center offer computing time in the same marketplace? The project explores how operators could choose which jobs to accept and how much capacity to share.
 
-## Does Adaptive help?
+## The Brenzyk Test
 
-Replacing the trained model’s weights with zeros changed only Adaptive’s audio samples. Can listeners hear the difference? In one recording, the relative level of flute and guitar in the reflections differed by just **0.02 dB** between Room and Adaptive. That difference was negligible. Whether a vocal stays centered and which version listeners prefer are still open questions.
+When an AI system starts without a worked example, can it find a new way to frame a problem? The proposed benchmark asks how to distinguish a shift in perspective from a change in wording.
 
-[![Inspect the stereo vectorscope and spectrogram](OctaveVU-Q/images/Instruments.png)](https://njitkehoe.github.io/OctaveVU-Q/#instruments) | [![Explore the Adaptive spatial processing controls](OctaveVU-Q/images/SpatialAdaptive.png)](https://njitkehoe.github.io/OctaveVU-Q/#research)
-:---: | :---:
-[Stereo instruments](https://njitkehoe.github.io/OctaveVU-Q/#instruments) | [Adaptive processing and findings](https://njitkehoe.github.io/OctaveVU-Q/#research)
+## lca-commons-mcp
 
-[Read the listening plan](https://njitkehoe.github.io/OctaveVU-Q/listening-plan.html) · [Review the measurements](https://njitkehoe.github.io/OctaveVU-Q/OctaveVU-Q-Listening-Room.html#bench)
+What materials, energy inputs and emissions does a Portland cement inventory report? This private project uses the Model Context Protocol (MCP) to let AI assistants search the U.S. Life Cycle Inventory database through the [Federal LCA Commons](https://www.lcacommons.gov/). It preserves units and source information so a researcher can check the figures. Calculating environmental impacts is a separate step.
 
-This repository publishes the research portfolio, listening examples and guides. The Windows application source code and trained model remain private.
+## Website files
+
+The [portfolio homepage](index.html) and [stylesheet](portfolio.css) live at the root of this repository. The [OctaveVU-Q folder](OctaveVU-Q/) contains its own [homepage](OctaveVU-Q/index.html), listening demonstrations and guides. The desktop application, trained model and MCP server code remain private.
