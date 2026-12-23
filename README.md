@@ -2,7 +2,7 @@
 
 **[Open the research portfolio](https://njitkehoe.github.io/)**
 
-These four projects explore how to test what we hear, share computing resources, evaluate AI-generated ideas and trace environmental data to its source.
+Explore six projects in audio, distributed computing and applied AI, from a blind listening test to a teaching prototype that helps design students check an AI's answers against course readings.
 
 ## OctaveVU-Q Studio
 
@@ -21,6 +21,14 @@ When an AI system starts without a worked example, can it find a new way to fram
 ## lca-commons-mcp
 
 What materials, energy inputs and emissions does a Portland cement inventory report? This private project uses the Model Context Protocol (MCP) to let AI assistants search the U.S. Life Cycle Inventory database through the [Federal LCA Commons](https://www.lcacommons.gov/). It preserves units and source information so a researcher can check the figures. Calculating environmental impacts is a separate step.
+
+## SCOUT Framework
+
+Should a research team reconsider a grant it ruled out last year? SCOUT began with a search for student scholarships. The framework now uses AI to match research projects with grants, equipment funding and calls for papers. It checks sponsor requirements and institutional rules, then shows reviewers what changed since their last decision and where to verify it.
+
+## Focused Knowledge Domain AI
+
+How can students check an AI's answer against the sources used in their field? The first prototype focuses on life cycle assessment. A design student can ask whether a dataset for Portland cement covers all the materials in a concrete slab. AnythingLLM retrieves passages from course readings, and [lca-commons-mcp](#lca-commons-mcp) retrieves public inventory records. Both run in Docker. LM Studio runs the language model locally.
 
 ## Website files
 
