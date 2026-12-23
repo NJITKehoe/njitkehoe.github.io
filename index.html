@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1617">
+  <title>Research portfolio · NJITKehoe</title>
+  <meta name="description" content="Listen to OctaveVU-Q Studio, explore stereo imaging, and follow research questions in distributed computing and AI evaluation.">
+  <link rel="canonical" href="https://njitkehoe.github.io/">
+  <meta property="og:title" content="Research portfolio · NJITKehoe">
+  <meta property="og:description" content="Explore OctaveVU-Q Studio through four stereo mixes, a blind listening test and a signal routing guide.">
+  <meta property="og:image" content="https://njitkehoe.github.io/OctaveVU-Q/images/Monitor.png">
+  <meta property="og:image:alt" content="OctaveVU-Q stereo meters and spectrum analyzer">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#featured">Skip to featured project</a>
+  <header class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke-width="2.3" aria-hidden="true">
+        <path stroke="#81dfc9" d="M22 20C4-26-10 52 22 20S54 66 22 20Z"/>
+        <path stroke="#ffbf71" d="M22 20C4 66-10-12 22 20S54-26 22 20Z"/>
+      </svg>
+      Research portfolio
+    </a>
+    <nav aria-label="Main">
+      <a href="#projects">Other projects</a>
+      <a href="https://github.com/NJITKehoe">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="feature" id="featured" aria-labelledby="title">
+      <div class="wrap split">
+        <div class="intro">
+          <p class="label">Audio intelligence research</p>
+          <h1 id="title">OctaveVU-Q <em>Studio</em></h1>
+          <h2>Can a stereo mix sound wider while the voice stays centered?</h2>
+          <p>Start with piano, bass and drums. Switch between four versions of the same passage, then try a blind test to see which differences you can hear.</p>
+          <div class="links">
+            <a class="primary" href="OctaveVU-Q/">Launch OctaveVU-Q Studio</a>
+            <a class="secondary" href="OctaveVU-Q/Listening-Test/Compare.html">Try the blind test</a>
+          </div>
+        </div>
+        <div class="gallery" role="group" aria-label="Screenshots of the Windows application">
+          <div class="legend">
+            <span>Windows preview</span><span>2.2 Alpha 5</span>
+          </div>
+          <div class="views">
+            <input id="meters" name="preview" type="radio" checked>
+            <label for="meters">Meters</label>
+            <input id="stereo" name="preview" type="radio">
+            <label for="stereo">Instruments</label>
+            <input id="spatial" name="preview" type="radio">
+            <label for="spatial">Spatial</label>
+            <div class="screens">
+              <a href="OctaveVU-Q/images/Monitor.png">
+                <img src="OctaveVU-Q/images/Monitor.png" width="1360" height="844" alt="Enlarge the stereo VU meters and octave spectrum" fetchpriority="high">
+              </a>
+              <a href="OctaveVU-Q/images/Instruments.png">
+                <img src="OctaveVU-Q/images/Instruments.png" width="1280" height="830" alt="Enlarge the vectorscope and spectrogram" loading="lazy">
+              </a>
+              <a href="OctaveVU-Q/images/SpatialAdaptive.png">
+                <img src="OctaveVU-Q/images/SpatialAdaptive.png" width="1360" height="844" alt="Enlarge the spatial controls with Adaptive selected" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap more" id="projects" aria-labelledby="more-title">
+      <h2 id="more-title">Other research projects</h2>
+      <div class="pair">
+        <article>
+          <div>
+            <p class="label">Distributed computing</p>
+            <h3>HOOLIGAN</h3>
+            <p>Can a single workstation and a data center offer computing time in the same marketplace while each operator keeps control of its machines?</p>
+          </div>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.1">
+              <path d="M60 8 106 34 106 86 60 112 14 86 14 34Z M60 8V112 M14 34 106 86 M14 86 106 34"/>
+              <path d="M60 8 106 86H14Z M60 112 14 34H106Z" opacity=".55"/>
+            </g>
+            <g fill="currentColor">
+              <circle cx="60" cy="8" r="4"/><circle cx="106" cy="34" r="4"/><circle cx="106" cy="86" r="4"/>
+              <circle cx="60" cy="112" r="4"/><circle cx="14" cy="86" r="4"/><circle cx="14" cy="34" r="4"/>
+              <circle cx="60" cy="60" r="6"/>
+            </g>
+          </svg>
+        </article>
+        <article>
+          <div>
+            <p class="label">AI evaluation</p>
+            <h3>The Brenzyk Test</h3>
+            <p>When an AI system starts with no example to follow, how can we tell whether it has found a new way to frame a problem?</p>
+          </div>
+          <svg viewBox="0 0 120 120" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <g transform="translate(60 60)">
+              <ellipse rx="52" ry="21"/><ellipse rx="52" ry="21" transform="rotate(22.5)"/>
+              <ellipse rx="52" ry="21" transform="rotate(45)"/><ellipse rx="52" ry="21" transform="rotate(67.5)"/>
+              <ellipse rx="52" ry="21" transform="rotate(90)"/><ellipse rx="52" ry="21" transform="rotate(112.5)"/>
+              <ellipse rx="52" ry="21" transform="rotate(135)"/><ellipse rx="52" ry="21" transform="rotate(157.5)"/>
+              <circle r="4" fill="currentColor"/>
+            </g>
+          </svg>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/NJITKehoe">NJITKehoe on GitHub</a>
+    <a href="OctaveVU-Q/#signal">Coconut routing guide</a>
+    <a href="OctaveVU-Q/#research">Audio research findings</a>
+  </footer>
+</body>
+</html>
