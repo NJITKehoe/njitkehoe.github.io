@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>OctaveVU-Q Studio 2.2 • Alpha 5 listening and engineering plan</title>
+<style>
+:root{color-scheme:dark;--bg:#101617;--panel:#192122;--card:#202b2d;--ink:#f6f1e4;--muted:#b9c7c6;--a:#ffc16b;--b:#8bdcc9;--line:#3b4b4b;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",sans-serif}
+main,footer{width:min(1120px,94%);margin:auto}
+header{padding:34px 0 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.brand{font:700 25px/1.3 "Segoe UI",sans-serif;letter-spacing:-.6px}
+small,.label,th,nav,.key,summary,.mono{font:600 13px/1.5 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+small,.label{color:var(--a)}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;padding:13px 0;border-top:1px solid var(--line)}
+a{color:var(--b);text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+.hero,section{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3.4vw,42px);margin:12px 0 24px;background:var(--panel);scroll-margin-top:10px}
+.hero{border-top:4px solid var(--a);background:linear-gradient(120deg,#273435,#172021)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:8px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.15;text-wrap:balance}h1{font-size:clamp(33px,4.7vw,60px);letter-spacing:-1.5px;margin:.35em 0;max-width:20ch}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.8px;margin:.35em 0 .55em}
+h3{font-size:20px;margin:.4em 0}p,li{max-width:88ch}p:last-child{margin-bottom:0}
+strong,b{color:var(--ink)}.intro{font-size:20px;color:var(--ink);max-width:80ch}
+.key{color:var(--b)}.note,footer{font-size:15px;color:var(--muted)}.note{margin-top:14px}
+.grid,.scroll,figure{margin:20px 0 12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:16px}th{color:var(--b);padding:10px 12px;background:var(--bg)}td{padding:12px;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:600;min-width:112px;color:var(--a)}
+.call{border-left:3px solid var(--a);padding:13px 18px;background:var(--bg);margin-top:18px}.call strong{color:var(--a)}
+details{margin-top:16px}summary{cursor:pointer;color:var(--b);padding:8px 0}
+figure{background:var(--bg);border-radius:8px;padding:16px 20px}figcaption{color:var(--muted);font-size:15px;margin-top:10px}
+.plot{height:140px;border-bottom:1px solid var(--line);display:flex;gap:3%;align-items:flex-end;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%);padding:0 1.5%}
+.pair{display:flex;gap:6%;align-items:flex-end;justify-content:center;flex:1;height:100%}.pair i{width:30%;background:var(--a);border-radius:2px 2px 0 0}.pair i+i{background:var(--b)}
+.scale{display:flex;justify-content:space-around;font:13px/2 var(--mono);color:var(--muted)}
+footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
+@media(max-width:600px){body{font-size:16px}.intro{font-size:17px}td,th{padding:9px 6px}table{font-size:14px}td:first-child{min-width:76px}.scroll table{min-width:485px}.plot{height:94px}.card{padding:14px}}
+@media print{ :root{color-scheme:light;--a:#7b4900;--b:#0b655a;--ink:#171b1c;--bg:white;--panel:white;--card:white;--muted:#394847;--line:#bdc9c7}body{font-size:10pt}main,footer{width:auto}nav{display:none}header{padding-top:0}.hero,section{padding:4mm;margin-bottom:5mm;background:white}h1{font-size:26pt}h2{font-size:18pt}h3,.intro{font-size:12pt}.card,th,td,.note,footer,figcaption{font-size:9pt}.grid{grid-template-columns:1fr 1fr}.grid,.scroll{margin-top:6px}.scroll{overflow:visible}tr,.card,figure,.call,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.plot{print-color-adjust:exact;height:80px}td,th{padding:6px}a{color:inherit}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><span class="brand">OctaveVU-Q <small>Studio / 2.2</small></span><span class="label">Alpha 5 &nbsp; / &nbsp; Stereo listening plan &nbsp; / &nbsp; Rev 2 &nbsp; / &nbsp; 22 Dec 2026</span></header>
+<nav aria-label="Contents"><a href="#signal">01 Signal</a><a href="#experiment">02 Experiment</a><a href="#engine">03 Engine</a><a href="#listening">04 Listening</a><a href="#validation">05 Validation</a><a href="#review">06 Review</a></nav>
+<div class="hero">
+<div class="label">Design brief &nbsp; / &nbsp; Stereo playback only</div>
+<h1>Give the band more room. Keep the singer in place.</h1>
+<p class="intro">Can real-time neural inference make a stereo recording sound more spacious while preserving tone, vocal focus, bass and the decisions you can hear in the mix?</p>
+<div class="grid">
+<div class="card"><span class="key">01 &nbsp; Routing</span><h3>One stereo input</h3><p>Keep Coconut as configured. Take the direct sound and the analysis feed from the same frames inside OctaveVU-Q.</p></div>
+<div class="card"><span class="key">02 &nbsp; Inference</span><h3>Choose what excites the room</h3><p>Estimate which sounds can carry reflections. Preserve the direct mix and avoid repositioning performers.</p></div>
+<div class="card"><span class="key">03 &nbsp; Decision</span><h3>Make AI earn its place</h3><p>Use the same acoustic effect with and without neural guidance. Keep the simpler method if the preference disappears in a blind test.</p></div>
+</div>
+</div>
+<section id="signal">
+<div class="label">01 / Existing signal</div><h2>The reference is already on the same clock.</h2>
+<p>Firefox sends Pandora to VBMatrix In 1. Coconut exposes that stereo signal as Out 1. OctaveVU-Q returns its processed pair to In 2. Coconut routes that pair to Creative ASIO Front L/R and mirrors it on Out 2 for measurement. Keep the direct route from In 1 to Creative disconnected.</p>
+<div class="grid">
+<div class="card"><span class="key">Use internally</span><h3>One timeline, two jobs</h3><p>Keep an unchanged copy of the spatial stage input and feed an analysis queue. A second copy of the same stereo feed has no new placement information. Two capture clients can add an offset or buffering mismatch.</p></div>
+<div class="card"><span class="key">Use externally</span><h3>Measure the return</h3><p>Out 2 lets a diagnostic tool inspect what Coconut sends onward. Keep that feed out of the processing input to prevent a loop. A separate input becomes useful for genuinely different information, such as isolated stems.</p></div>
+</div>
+<figure>
+<div class="label">L/R correlation &nbsp; / &nbsp; 0 to +1 &nbsp; / &nbsp; <span class="key">8 windows of 2 seconds</span></div>
+<p class="note"><strong style="color:var(--a)">Amber</strong> &nbsp; Out 1, source &nbsp; &nbsp; <strong style="color:var(--b)">Teal</strong> &nbsp; Out 2, processed return</p>
+<div class="plot" role="img" aria-label="Source correlation ranged from 0.694 to 0.896. Return correlation ranged from 0.460 to 0.729. Both rose during the final two windows."><div class="pair"><i style="height:75.47%"></i><i style="height:58.05%"></i></div><div class="pair"><i style="height:72.48%"></i><i style="height:58.85%"></i></div><div class="pair"><i style="height:75.05%"></i><i style="height:58.39%"></i></div><div class="pair"><i style="height:69.42%"></i><i style="height:45.97%"></i></div><div class="pair"><i style="height:72.70%"></i><i style="height:58.77%"></i></div><div class="pair"><i style="height:72.65%"></i><i style="height:51.36%"></i></div><div class="pair"><i style="height:85.79%"></i><i style="height:65.70%"></i></div><div class="pair"><i style="height:89.57%"></i><i style="height:72.86%"></i></div></div>
+<div class="scale"><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span><span>12s</span><span>14s</span><span>16s</span></div>
+<figcaption>Live Pandora check, 48 kHz. The balance varied within 16 seconds. Each tap used its own windows without delay alignment. These readings describe the streams and cannot isolate a particular effect, quantify perceived width or predict preference.</figcaption>
+</figure>
+<details><summary>Inspect the meter readings</summary><div class="scroll"><table><thead><tr><th>Window end</th><th>Source L/R</th><th>Return L/R</th><th>Source side/mid</th><th>Return side/mid</th></tr></thead><tbody><tr><td>2 s</td><td>0.7547</td><td>0.5805</td><td>-8.54 dB</td><td>-5.76 dB</td></tr><tr><td>4 s</td><td>0.7248</td><td>0.5885</td><td>-7.96 dB</td><td>-5.86 dB</td></tr><tr><td>6 s</td><td>0.7505</td><td>0.5839</td><td>-8.46 dB</td><td>-5.80 dB</td></tr><tr><td>8 s</td><td>0.6942</td><td>0.4597</td><td>-7.43 dB</td><td>-4.32 dB</td></tr><tr><td>10 s</td><td>0.7270</td><td>0.5877</td><td>-8.01 dB</td><td>-5.85 dB</td></tr><tr><td>12 s</td><td>0.7265</td><td>0.5136</td><td>-8.00 dB</td><td>-4.93 dB</td></tr><tr><td>14 s</td><td>0.8579</td><td>0.6570</td><td>-11.16 dB</td><td>-6.84 dB</td></tr><tr><td>16 s</td><td>0.8957</td><td>0.7286</td><td>-12.59 dB</td><td>-8.04 dB</td></tr></tbody></table></div><p class="note">The meter divided the energy of (L − R) / 2 by that of (L + R) / 2 and expressed the ratio in decibels. Only summary readings were retained. No audio was saved or shared.</p></details>
+</section><section id="experiment">
+<div class="label">02 / First experiment</div><h2>Can inference improve an ordinary stereo mix?</h2>
+<p><strong>All four listening versions use the same stereo input.</strong> For live music, keep a single playback return through Coconut. For repeatable comparisons, prepare short, licensed stereo excerpts that can replay the same phrase. Nobody needs to supply individual instrument recordings or operate a second feed.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th>What changes</th><th>Question</th></tr></thead><tbody>
+<tr><td>A · Direct</td><td>Spatial off, with all other processing unchanged.</td><td>Where do the singer, bass and instruments belong?</td></tr>
+<tr><td>B · Wide</td><td>Use the existing Alpha 4.1 Wide algorithm in isolation.</td><td>Does the familiar effect already solve the problem?</td></tr>
+<tr><td>C · Room</td><td>Use a filtered stereo room effect with conventional foreground detection and smooth level control. Include eligible mid content.</td><td>How much does acoustic simulation alone buy us?</td></tr>
+<tr><td>E · Inferred</td><td>Take the same stereo master as C and use a neural music model to estimate suitable backing content. Keep the room parameters and level budget fixed.</td><td>Can inference beat C while keeping the voice, bass and original panning intact?</td></tr>
+</tbody></table></div>
+<div class="call"><strong>Run A, B and C first.</strong> Use A to locate the original voice and instruments. Compare B with C to hear whether the room adds more than widening. Then compare C and E on exactly the same passage. Keep E only if the neural guidance adds audible value without damage.</div>
+<p class="note">The critical comparison is C versus E. Also compare at similar perceived room strength, so the louder or wetter version cannot win on intensity alone. Use a separate set of tracks for tuning.</p>
+<div class="card"><span class="key">D &nbsp; / &nbsp; Optional developer check</span>
+<h3>Separate tracks can help explain the result.</h3>
+<p>Keep the original letter D for continuity. It stays out of the listening controls and never blocks E. In an offline test, combine the original tracks into one fixed stereo input for C and E. D uses the same direct mix but feeds only selected backing tracks to the same room. Compare the added signal separately for lead or bass leakage. A second stereo copy and tracks estimated from the mix cannot serve as independent references.</p>
+<p><strong>Verified two-instrument example.</strong> In the MedleyDB sample, Phoenix’s “Lark On The Strand - Drummond Castle” includes acoustic guitar and flute tracks. Each checked file contains 7,811,926 stereo frames at 44.1 kHz. A 20-second in-memory blend from 12 to 32 seconds used equal 0.5 gains without clipping. Use that same blend as the direct reference, with the guitar alone feeding D’s room and the flute as the lead to protect. Apply the same conversion to 48 kHz on both tracks. The session notes flag microphone bleed. This tests selectivity on instruments and cannot establish vocal or bass isolation. The full archive transfer was incomplete. Both individual WAV files passed frame-count checks.</p>
+<p>For repeatable engineering checks, the existing 9.6-second demo generator can also expose its piano, bass and drum parts before mixing. Synthetic sources give exact timing for tests of delay, pan position and bass protection. Use recorded vocals for judging vocal quality.</p></div>
+</section>
+<section id="engine">
+<div class="label">03 / Proposed signal path</div><h2>Keep the performance intact. Add the room separately.</h2>
+<p>Alpha 4.1 uses the stereo difference signal to excite its spatial effects. When both channels match, that source is silent. Alpha 5 can use some of the shared musical content to excite a room while leaving the lead vocal and low bass alone.</p>
+<div class="grid">
+<div class="card"><span class="key">Direct path</span><h3>Preserve the mix</h3><p>Branch after warmth and EQ, before the current spatial stage and linked limiter. Keep matching delays for every comparison. Use one selected spatial algorithm at a time. Leave Monitor mode passive.</p></div>
+<div class="card"><span class="key">Analysis path</span><h3>Estimate a musical mask</h3><p>A small streaming model estimates how much energy in each time and frequency region belongs to accompaniment, vocals or bass. Apply soft, smoothed weights only to the room feed. Retain existing stereo placement.</p></div>
+<div class="card"><span class="key">Acoustic path</span><h3>Separate width from immersion</h3><p>Try quiet early reflections and a short, diffuse decay. Start with a 200–250 Hz high-pass on the added signal. Tune the reflection timing, damping and level with C on a separate set of stereo recordings. Lock those settings for E and for any optional D comparison.</p></div>
+</div>
+<p><strong>Start with a mono-compatible option.</strong> Add the derived signal to the left and subtract it from the right. The addition cancels in a digital mono sum before gain or limiting. Inspect for hollow tone, excessive anticorrelation and position sensitivity. If this sounds unnatural, compare an independent left/right room response as a separate experiment and measure its mono impact.</p>
+<p><strong>Handle uncertainty explicitly.</strong> Reduce the addition when the recording already sounds spacious, the model is unsure, the singer comes forward or a hard pan is detected. Smooth changes across phrases. Leave deliberate mono alone by default. Make any mono expansion an explicit choice. High channel correlation alone cannot tell us what the producer intended.</p>
+<details open><summary>Real-time implementation boundaries</summary>
+<p>The current engine processes up to 240 frames at 48 kHz, or 5 ms per full block. A separate worker can aggregate blocks. The audio callback must never wait on inference, allocate buffers for it, contact a service or depend on the Instruments window.</p>
+<p>Use bounded, preallocated buffers. Tag each block with its sample index and route generation. Account for resampling, analysis context, model lookahead, synthesis and scheduling. Reject stale or invalid results. On a miss, fade only the added sound toward zero while the time-aligned direct signal continues. Flush state on seek, route change or discontinuity.</p>
+<p>Begin with a proposed ceiling of 60 ms of extra processing delay for music playback. Measure end-to-end delay separately. Benchmark on CPU first, then the local GPU under both light and busy conditions. Test an NPU only if a supported device and compatible model are available. Require compatible model weights, documented licensing and a tested streaming runtime before integration.</p>
+</details>
+<p class="note">The Quadro RTX 5000 reported 16 GiB total and only 236–511 MiB free in two snapshots with other models resident. These are observations of a busy machine. No accelerator has passed a real-time test. Language models advise on the design and stay outside the playback path.</p>
+</section><section id="listening">
+<div class="label">04 / Listening protocol</div><h2>Listen for the space between the notes.</h2>
+<p>Start 10 inches back, where the stage has sounded most convincing. Repeat the critical trials at the desk. Keep the JBL crossover at 80 Hz, the Fosi controls, Windows volume and OctaveVU-Q settings fixed. The analog sub takes the stereo feed. There is no discrete LFE channel.</p>
+<ol>
+<li><strong>Prepare eight repeatable stereo excerpts.</strong> Use 15–25 seconds each of narrow jazz, centered pop vocal, sparse acoustic guitar, bass-heavy music, hard-panned instruments, a wide live recording, deliberate mono and a dry exposed vocal. Use continuous Pandora playback to check everyday listening, track transitions and stability. A change of phrase during live playback can disguise or exaggerate a difference.</li>
+<li><strong>Blind the switch.</strong> Align versions to the same sample, match each excerpt within 0.2 LU, randomize labels and hide meters while scoring. Compare the same phrase. Use direct as an audible reference. Include an occasional identical pair to check for expectation bias.</li>
+<li><strong>Separate detection from preference.</strong> For C versus E, run 16 randomized ABX trials at the listening seat. In each trial identify whether hidden X matches the first or second example. Then run a separate preference pass with fresh labels. Repeat the important comparisons at the desk.</li>
+<li><strong>Score what matters.</strong> Rate stage width and the sense of being in the room separately. Mark vocal focus, tonal balance, bass definition and original panning as intact or impaired. Flag watery tails, wandering vocals, pumping, harsh cymbals and changed attacks.</li>
+</ol>
+<div class="call"><strong>Proposed personal decision rule.</strong> Look for at least 12 correct identifications in 16 trials and a preference for E on at least three of four narrow or center-heavy examples. The other four are preservation tests. Reject any repeatable damage or a distracting change at the desk. A tie favors the simpler engine. This pilot measures one listener’s preference.</div>
+<details><summary>Printable scorecard for each seat</summary>
+<p class="note">Seat __________ &nbsp; Date __________ &nbsp; Pair codes __________ &nbsp; Score width and room from 1 to 5. Record ties. Reveal labels after scoring.</p>
+<div class="scroll"><table><thead><tr><th>Excerpt</th><th>Width, A/B</th><th>Room, A/B</th><th>Preferred</th><th>What changed?</th></tr></thead><tbody><tr><td>Narrow jazz</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Centered pop</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Acoustic</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Bass-heavy</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Hard pans</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Wide live</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Mono</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr><tr><td>Solo vocal</td><td>___ / ___</td><td>___ / ___</td><td>________</td><td>________________</td></tr></tbody></table></div>
+</details>
+</section>
+<section id="validation">
+<div class="label">05 / Acceptance tests</div><h2>Pass the bench before live playback.</h2>
+<p>These are proposed engineering targets for this experiment. They have yet to be tested on an Alpha 5 build.</p>
+<div class="scroll"><table><thead><tr><th>Check</th><th>Proposed test and decision</th></tr></thead><tbody>
+<tr><td>Transparent off</td><td>With the same settings and aligned delay, compare the disabled path with the Alpha 4.1 reference. Require sample agreement within floating-point tolerance. Exercise mute, bypass, snapshot changes and resets.</td></tr>
+<tr><td>Mono and bass</td><td>For the equal-and-opposite option, null the pre-limiter mono sum against the aligned reference. Aim for residual below −90 dBFS. Check post-chain mono separately. Keep 30–120 Hz energy within 0.5 dB on bass-active excerpts. Test left and right independently plus the sum.</td></tr>
+<tr><td>Tone and center</td><td>Inspect one-third-octave averages and the position of centered and hard-panned sources. Audition the added signal for vocal leakage. Measure exact source attribution only with independent references. Investigate sustained changes over 1 dB in occupied bands. A stable meter cannot overturn audible coloration.</td></tr>
+<tr><td>Level and peaks</td><td>Use BS.1770 loudness and true-peak measurement. Allow headroom on all comparisons. Target no more than −1 dBTP for test renders and log limiter action. The existing sample-peak limiter alone cannot certify that target.</td></tr>
+<tr><td>Deadlines</td><td>Run a 30-minute test under normal load and another under contention with Instruments open. Log added delay, p50/p95/p99 worker times, missed frames, fallbacks and XRUNs. Require zero audio dropouts attributable to the feature and at least 99.9% on-time analysis frames under supported load. Report bypass time.</td></tr>
+<tr><td>Failure injection</td><td>Delay the worker, exhaust its queue, simulate unavailable acceleration and change devices. No freeze, replay of stale audio, duplicated signal, click or sudden gain jump. Show the fallback state honestly.</td></tr>
+</tbody></table></div>
+<p><strong>First deliverable after approval.</strong> Create a separate Alpha 5 branch and folder from 4.1 with an offline comparison harness for ordinary stereo files, matched excerpts and a blind selector. Keep 4.1 available unchanged. Prove acoustic value, then test model accuracy and deadlines in silent parallel analysis before enabling an audible neural return.</p>
+<p><strong>First live controls.</strong> Start with Off, Wide, Room and Adaptive, one Room Amount control, a spatial-only comparison key and explicit Ready, Limited and Fallback indicators. Keep test meters available in Instruments. Defer additional venues, automatic instrument panning and generative side synthesis until this comparison succeeds.</p>
+</section>
+<section id="review">
+<div class="label">06 / Design review</div><h2>Five perspectives, one decision.</h2>
+<div class="scroll"><table><thead><tr><th>Contributor</th><th>Contribution and disposition</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td>Compare a conventional room feed against a source-aware one. Listen for vocal bleed, changed panning and comb filtering.</td></tr>
+<tr><td>Qwen4 35B</td><td>Start with soft masks and make the neural method compete against conventional reverberation. Permit selected mid content so narrow recordings can still excite the room.</td></tr>
+<tr><td>Gemma 4 26B</td><td>Keep a parallel reference, blind the comparison and match loudness. The internal reference provides sample alignment without another Coconut input.</td></tr>
+<tr><td>Ministral 3 14B</td><td>Separate inference from playback and handle missed deadlines gracefully. Test musical quality by listening and by music-specific measurements.</td></tr>
+<tr><td>Codex</td><td>Reviewed the 4.1 processing order, sampled the two Matrix feeds, checked GPU headroom and designed the stereo comparison and optional independent reference check.</td></tr>
+</tbody></table></div>
+<p class="note">The four external reviews were text-only through Claude Code and the LM Studio CLI. Gemma ran through LM Link, while Qwen and Ministral ran on local instances. The reviewers did not hear the stream. The proposed thresholds are engineering choices for this pilot. Revision 2 moves D entirely to optional developer testing.</p>
+<h3>Research behind the experiment</h3>
+<ol class="note">
+<li><a href="https://aes.org/publications/elibrary/elibrary-page/?id=18227">Uhle and Gampp, Mono-to-Stereo Upmixing, AES 2016</a>. A conventional foreground and background approach provides a credible baseline.</li>
+<li><a href="https://arxiv.org/abs/2306.14647">Serrà and colleagues, Mono-to-stereo through parametric stereo generation, 2023</a>. A single downmix can support several plausible stereo interpretations. The original placement cannot be inferred uniquely.</li>
+<li><a href="https://arxiv.org/abs/2402.17701">Venkatesh and colleagues, HS-TasNet, 2024</a>. The reported 23 ms separation experiment motivates testing causal models. It does not predict total latency on this PC.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10955631/">Bradley, Reich and Norcross, JASA 2000</a>. Their listening research distinguishes apparent source width from listener envelopment.</li>
+<li><a href="https://www.itu.int/rec/R-REC-BS.1770/en">ITU-R BS.1770-5</a>. Loudness and true-peak measurement for matched comparisons.</li>
+<li><a href="https://medleydb.weebly.com/downloads.html">MedleyDB, Bittner and colleagues</a>. The project provides a <a href="https://zenodo.org/records/1438309">sample for music research</a>. Keep the recordings separate from the application, subject to the project’s noncommercial research terms.</li>
+</ol>
+</section>
+</main>
+<footer>OctaveVU-Q Studio &nbsp; / &nbsp; Alpha 5 feasibility review &nbsp; / &nbsp; <a href="#top">Back to top</a></footer>
+</body></html>

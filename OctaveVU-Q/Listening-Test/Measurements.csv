@@ -1,0 +1,5 @@
+Render,Frames,LUFS,Estimated_dBTP,Applied_dB,Relative_to_direct_RMS_percent
+Direct,969600,-20.0000,-6.227,3.668,0.000
+Wide,969600,-20.0000,-5.925,3.645,4.947
+Room,969600,-20.0000,-6.171,3.665,5.708
+Adaptive,969600,-20.0000,-6.125,3.661,7.928

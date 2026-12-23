@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101617">
+<meta name="color-scheme" content="dark">
+<title>OctaveVU-Q Studio · Audio Intelligence Research</title>
+<meta name="description" content="Explore stereo width with matched audio examples, a guide to VB-Audio Matrix Coconut routing and the evidence behind OctaveVU-Q Studio.">
+<meta property="og:image" content="https://njitkehoe.github.io/OctaveVU-Q/images/SpatialAdaptive.png">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top" aria-label="OctaveVU-Q home"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 25v-8m5 8V10m5 15V4m5 21V13m5 12V7m5 18V12m5 13v-6" stroke="currentColor" stroke-width="3.2"/></svg>OctaveVU-Q</a>
+<nav aria-label="Main"><a href="#signal">Signal path</a><a href="#instruments">Instruments</a><a href="#research">Research</a><a href="#listen">Listening test</a></nav>
+<a class="git" href="OctaveVU-Q-Listening-Room.html">Guide <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap lead">
+<div class="intro">
+<p class="eyebrow">Audio intelligence research</p>
+<h1>Can a stereo mix sound <em>wider</em> while the voice stays put?</h1>
+<p class="summary">OctaveVU-Q Studio measures stereo sound and tests ways to give a recording more space. Compare four versions of the same piano, bass and drum passage by ear.</p>
+<div class="links"><a class="cta" href="OctaveVU-Q-Listening-Room.html">Open the Listening Room <span aria-hidden="true">↗</span></a><a class="textlink" href="Listening-Test/Compare.html">Try the blind test <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="demo">
+<div class="deck" role="region" aria-label="Stereo listening comparison">
+<div class="rack"><span><i id="lamp"></i> Studio &nbsp; / &nbsp; 2.2 Alpha 5</span><span>48 kHz &nbsp; · &nbsp; Stereo</span></div>
+<div class="meters" aria-hidden="true"><div class="dial"></div><div class="dial"></div></div>
+<div class="modes" role="group" aria-label="Choose a version">
+<button aria-pressed="true">Direct</button><button aria-pressed="false">Wide</button><button aria-pressed="false">Room</button><button aria-pressed="false">Adaptive</button>
+</div>
+<div class="transport">
+<button id="play" aria-label="Play example" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+<div class="timeline"><canvas id="wave" width="960" height="100" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="20.2" step="0.01" value="0" aria-label="Position in seconds"></div>
+<time id="time">0:00 / 0:20</time>
+</div>
+<div class="footline"><span id="status" role="status">Synthesized example · −20 LUFS</span><label>Level <input type="range" aria-label="Playback level" id="level" min="0" max="100" value="25"></label></div>
+</div>
+<p class="caption" aria-live="polite" id="cue">Direct · Hear the original stereo placement before adding space.</p>
+<p class="fine">Play loads 21 MB of pre-rendered audio. The meters follow the example before the Level control. No installation or Coconut required.</p>
+<noscript><p>The console needs JavaScript. The routing guide and research notes are available below.</p></noscript>
+</div></div></section>
+<section class="wrap block" id="signal">
+<div class="sectionline"><div><p class="eyebrow">01 &nbsp; / &nbsp; Windows desktop</p><h2>What reaches the speakers?</h2></div>
+<div class="switch" role="group" aria-label="Illustrated signal path"><button aria-pressed="false" data-path="monitor">Monitor</button><button aria-pressed="true" data-path="process">Process</button></div></div>
+<p class="summary"><strong>Monitor</strong> is a spectrum analyzer and VU meter. It reads a copy of the audio and leaves playback alone. To hear EQ, warmth or spatial effects, route the music <strong>through Studio in Process mode</strong>. Selecting Process alone won’t reroute Windows audio.</p>
+<div class="patch">
+<div class="rack"><span id="patchlabel">VB-Audio Matrix Coconut · Process</span><span>Example route</span></div>
+<div id="process">
+<ol class="chain">
+<li><small>01 &nbsp; Player</small><b>Firefox</b><span>Pandora playback</span></li>
+<li><small>02 &nbsp; Coconut</small><b>VBMatrix In 1</b><span>Patch to Out 1</span></li>
+<li class="studio"><small>03 &nbsp; Studio</small><b>Process</b><span>Source · VBMatrix Out 1</span><span>Return · VBMatrix In 2</span></li>
+<li><small>04 &nbsp; Coconut</small><b>VBMatrix In 2</b><span>Patch to ASIO Front L/R</span></li>
+<li><small>05 &nbsp; Output</small><b>Sound Blaster Z</b><span>Creative ASIO Front L/R</span></li>
+</ol>
+<p class="patchnote">From the sound card, the stereo pair passes through a Fosi P1 preamp and a JBL subwoofer with an 80 Hz crossover to two JBL 305P MkII monitors.</p>
+</div>
+<div id="monitor" hidden>
+<ol class="chain passive"><li><small>01 &nbsp; Player</small><b>Music application</b><span>Ordinary playback</span></li><li><small>02 &nbsp; Windows</small><b>Playback device</b><span>Studio reads a loopback copy here</span></li><li><small>03 &nbsp; Output</small><b>Speakers</b><span>Original audio</span></li></ol>
+<p class="patchnote"><strong>Studio listens in parallel.</strong> Select the active playback device in Monitor. No audio returns from Studio, so changing an EQ control cannot affect what you hear.</p>
+</div>
+</div>
+<div class="guidance">
+<div><h3>Set up one stereo return</h3><p>Install VB-Audio Matrix Coconut separately. In Windows Volume Mixer, set your player’s output to <b>VBMatrix In 1</b>. In Coconut, patch In 1 to Out 1 and In 2 to Creative ASIO Front L/R. Keep left and right paired. These bus numbers match the research setup.</p>
+<p>Mute other Studio returns and disconnect the direct In 1 to speaker path. <strong>Never feed In 2 back to Out 1.</strong> That creates a feedback loop. Out 2 is an optional measurement copy of the return. Keep it out of Studio’s input.</p></div>
+<div><h3>Check the route by ear</h3><p>In Studio, choose <b>Process</b>, source <b>VBMatrix Out 1</b> and return <b>VBMatrix In 2</b>. Begin muted with trim at −24 dB and low speaker volume. Start music, check <b>IN</b>, then select <b>Muted / Play</b> and confirm. Once audible, press <kbd>Esc</kbd>. The music should stop after the buffer drains. If it continues, find the parallel feed before comparing effects.</p>
+<p>For dry listening on this route, stay in Process, re-arm playback and press <kbd>B</kbd> for master bypass. Check both A and B snapshots. With bypass off, <kbd>7</kbd> opens Spatial and <kbd>S</kbd> switches that effect.</p></div>
+</div>
+<p class="fine">The diagram illustrates the Windows setup. Switching views here leaves your audio settings alone. For the browser examples, bypass any live processing to avoid applying effects twice.</p>
+<details><summary>Why are the meters moving if I can’t hear the effect?</summary><p><b>IN</b> shows the incoming music. <b>OUT</b> is measured before trim and mute, so it can move in silence. <b>RETURN</b> shows samples sent to Windows. If RETURN moves but the speakers stay silent, check Coconut’s In 2 patch and the hardware output. If the original song plays through a Studio mute, a different path is still audible.</p><a href="OctaveVU-Q-Listening-Room.html#route">Read the meter reference →</a></details>
+</section>
+<section class="band" id="instruments"><div class="wrap block tour">
+<div><p class="eyebrow">02 &nbsp; / &nbsp; Instruments</p><h2>Inside Studio</h2><p>Choose a view to explore the Windows application. Select the image to inspect it at full size.</p>
+<div class="views" role="group" aria-label="Application screenshots">
+<button aria-pressed="true" data-view="Instruments">Stereo instruments<span>F3</span></button>
+<button aria-pressed="false" data-view="Monitor">VU &amp; spectrum<span>Monitor</span></button>
+<button aria-pressed="false" data-view="SpatialAdaptive">Spatial processing<span>7</span></button>
+<button aria-pressed="false" data-view="RoomPlan">Listening position<span>F4</span></button></div>
+<p id="explain" aria-live="polite">The vectorscope shows how the channels relate. The spectrogram traces frequencies over time. Compare the input with the processed signal in Process mode.</p>
+<a class="textlink" id="tourlink" href="OctaveVU-Q-Listening-Room.html#instruments">Explore this view →</a></div>
+<a id="full" href="images/Instruments.png"><img id="screen" src="images/Instruments.png" loading="lazy" alt="Stereo vectorscope and spectrogram in the Instruments window"></a>
+</div></section>
+<section class="wrap block" id="research"><p class="eyebrow">03 &nbsp; / &nbsp; Research findings</p>
+<h2>Does Adaptive help?</h2>
+<div class="study"><div>
+<p>Both versions use the same virtual room. Room sets how much sound feeds the reflections using conventional rules. Can Adaptive make better choices as the music changes?</p>
+<p>Alpha 5 uses a neural network with 531 parameters to control three reflection levels. It learned from synthetic mixtures and runs locally on the CPU. Replacing its weights with zeros changed only Adaptive. That tells us the weights affect the audio. Do they make the result better?</p>
+<details><summary>How did the substitution test work?</summary><p>One build used the trained network. In the other, all 531 parameters were set to zero, so each active output was fixed at 0.5. Direct, Wide and Room produced identical samples in both builds. Only Adaptive differed. Both versions passed the ordinary rendering checks.</p></details></div>
+<div class="finding"><h3>Lead flute relative to backing guitar</h3><p>Energy in the reflections on one recorded excerpt</p>
+<dl><div><dt>Room</dt><dd>+7.92 dB</dd></div><div><dt>Adaptive</dt><dd>+7.90 dB</dd></div></dl>
+<p>The 0.02 dB difference was negligible. Whether listeners prefer Adaptive on real vocals remains an open question.</p>
+<details><summary>What did the comparison measure?</summary><p>The detector received the same stereo mix throughout. Separate flute and guitar recordings helped estimate how much of each part reached the reflections. Microphone bleed limits the comparison. It cannot establish whether a voice stays centered.</p></details></div></div>
+<div class="resources"><a href="OctaveVU-Q-Listening-Room.html#spatial">Spatial guide →</a><a href="listening-plan.html">Listening plan →</a><a href="OctaveVU-Q-Listening-Room.html#bench">Bench measurements →</a></div>
+</section>
+<section class="band" id="listen"><div class="wrap block build">
+<div><p class="eyebrow">04 &nbsp; / &nbsp; Listening test</p><h2>Can you hear the difference?</h2>
+<p>Listen to the same 20.2-second passage without seeing which room is active. Choose the version you prefer, then try identifying it in a blind ABX test. The examples play in your browser. Start quietly and bypass any extra processing.</p></div>
+<div class="actions"><a class="cta" href="Listening-Test/Compare.html">Start the blind test <span aria-hidden="true">→</span></a><a class="textlink" href="OctaveVU-Q-Listening-Room.html#practice">Try the listening exercises →</a></div>
+</div></section>
+</main>
+<footer class="wrap"><span>OctaveVU-Q Studio &nbsp; / &nbsp; 2.2 Alpha 5</span><a href="OctaveVU-Q-Listening-Room.html#about">Third-party notices</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
