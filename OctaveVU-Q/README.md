@@ -43,3 +43,61 @@ Replacing the trained model’s weights with zeros changed only Adaptive’s aud
 [Read the listening plan](https://njitkehoe.github.io/OctaveVU-Q/listening-plan.html) · [Spatial results](https://njitkehoe.github.io/OctaveVU-Q/research.html#measurements) · [CPU and GPU warmth benchmarks](https://njitkehoe.github.io/OctaveVU-Q/OctaveVU-Q-Listening-Room.html#bench)
 
 This folder contains the listening examples and guides. The Windows application source code and trained model remain private.
+
+## A note from the author
+
+The research presented here is a work in progress, driven by curiosity, experimentation and a desire to understand what we can accomplish through collaboration between people and artificial intelligence.
+
+Considerable time and effort have gone into developing software, designing experiments, testing hypotheses, collecting measurements and evaluating results. Along the way, we’ve encountered unexpected discoveries, challenged assumptions and documented both successes and failures.
+
+These findings remain preliminary. They have not undergone formal academic peer review or independent validation. The research and accompanying materials are presented as is, without warranties of any kind, express or implied.
+
+One of the broader objectives of this work is to encourage an ongoing conversation about three fundamental questions.
+
+- **How can we use artificial intelligence effectively?**
+- **How do we evaluate the quality, accuracy and credibility of its output?**
+- **How can we develop practical, repeatable workflows that incorporate human judgment, verification and accountability?**
+
+I welcome scrutiny, independent experimentation, constructive criticism and alternative interpretations. Understanding where these technologies fail is every bit as valuable as discovering where they succeed.
+
+### Collaboration and acknowledgments
+
+These projects benefit enormously from collaboration.
+
+**Kevin J. Walsh** is a collaborator on [HOOLIGAN](https://njitkehoe.github.io/#hooligan), our exploration of a distributed computing marketplace encompassing everything from individual workstations to data centers.
+
+Five AI collaborators have contributed to the research, software development, experimental design and technical review.
+
+| AI collaborator | Contributions |
+| --- | --- |
+| **OpenAI Codex (Otis)** | Research coordination, software engineering, neural network development and training, experimental analysis, instrumentation and documentation. |
+| **Anthropic Claude Opus 5.5** | Original spectrum analyzer and VU meter development, architectural review, experimental design and critical examination of research assumptions. |
+| **Qwen4** | Frequency-dependent spatial processing proposals, alternative technical approaches and critical evaluation of research conclusions. |
+| **Gemma 4** | Experimental methodology, listening test design, verification procedures and accessibility of technical explanations. |
+| **Ministral 3** | Real-time processing considerations, performance monitoring, failure analysis and independent technical review. |
+
+Their contributions have frequently challenged one another’s recommendations. Those disagreements have led to some of our most productive investigations.
+
+Human judgment remains central to the research. I direct the work, evaluate the listening experience and take responsibility for the conclusions presented here.
+
+### The tools behind the research
+
+Special recognition goes to the developers of several remarkable tools that make this work possible.
+
+- **[LM Studio](https://lmstudio.ai/)** — Local execution of language models for research and technical review.
+- **[LM Link](https://lmstudio.ai/link)** — Collaboration with AI models distributed across multiple computers.
+- **[AnythingLLM](https://anythingllm.com/)** — Exploring how AI can work with specialized knowledge, reference documents and educational materials.
+
+And a particularly enthusiastic shout-out to **[VB-Audio](https://vb-audio.com/)** for **[VB-Audio Matrix Coconut](https://vb-audio.com/Matrix/coconut.htm)**.
+
+Coconut has become an integral part of the OctaveVU-Q research environment, giving us extraordinary flexibility in routing, monitoring, processing and measuring audio signals.
+
+Quite simply, it’s one hell of a piece of software.
+
+### Licensing and reuse
+
+Unless otherwise indicated, original research text by Mike Kehoe is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Software, trained models, datasets, recordings, images and third-party materials are excluded from this license. Contributions from other authors remain subject to their respective rights and permissions.
+
+*Mike Kehoe*

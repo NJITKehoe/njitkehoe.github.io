@@ -1,0 +1,47 @@
+/* Shared by the portfolio and the Studio overview. */
+.author-note {
+  --note-rule: var(--rule, var(--line));
+  border-top: 1px solid var(--note-rule);
+  padding-block: clamp(38px, 5vw, 72px);
+  scroll-margin-top: 12px;
+}
+.author-note h2 { margin: 0 0 28px; text-wrap: balance }
+.author-letter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+  margin-bottom: 32px;
+}
+.author-note p { margin: 0 0 1em; text-wrap: pretty }
+.author-letter p:last-child { margin: 0 }
+.author-letter ol { padding-left: 1.6em; margin: 1.2em 0 }
+.author-letter li { padding-left: .45em; font-weight: 600; line-height: 1.45; margin-bottom: .85em }
+.author-letter li::marker { font: 600 .92em var(--mono); color: var(--gold) }
+.author-note .author-signature { color: var(--gold); font: italic 1.38em/1.35 Georgia, serif }
+.author-note details { border: 0; border-top: 1px solid var(--note-rule); margin: 0; padding: 0 }
+.author-note details:last-child { border-bottom: 1px solid var(--note-rule) }
+.author-note summary { cursor: pointer; padding-block: 17px; color: var(--mint); font-weight: 600 }
+.author-note summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.author-note a { color: var(--mint); font-size: inherit; text-decoration: underline; text-underline-offset: 3px }
+.author-note a:hover, .author-note summary:hover { color: var(--gold) }
+.author-note details p { max-width: 82ch }
+.author-note details p:last-child { margin-bottom: 1.6em }
+.author-note dl {
+  display: grid;
+  grid-template-columns: minmax(12em, 22%) 1fr;
+  gap: 14px 2em;
+  max-width: 98ch;
+  margin: 1.4em 0;
+  padding: 0;
+  border: 0;
+}
+.author-note dt { font-size: inherit; font-weight: 600; color: var(--paper) }
+.author-note dd { margin: 0; font: inherit; color: var(--mist, var(--dim)) }
+@media (max-width: 920px) {
+  .author-letter { grid-template-columns: 1fr; gap: 1em }
+}
+@media (max-width: 650px) {
+  .author-note { font-size: 16px }
+  .author-note dl { display: block }
+  .author-note dd { margin: .25em 0 1em }
+}
