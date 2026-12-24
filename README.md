@@ -102,6 +102,8 @@ Quite simply, it’s one hell of a piece of software.
 
 Unless otherwise indicated, original research text by Mike Kehoe is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
+This license applies only to original research text published on this website and in its accompanying documentation. Separately authored or co-authored manuscripts, academic papers and publications are governed by their respective licensing and publication agreements.
+
 Software, trained models, datasets, recordings, images and third-party materials are excluded from this license. Contributions from other authors remain subject to their respective rights and permissions.
 
 *Mike Kehoe*
