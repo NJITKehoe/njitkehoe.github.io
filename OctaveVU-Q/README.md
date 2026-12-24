@@ -58,13 +58,15 @@ One of the broader objectives of this work is to encourage an ongoing conversati
 - **How do we evaluate the quality, accuracy and credibility of its output?**
 - **How can we develop practical, repeatable workflows that incorporate human judgment, verification and accountability?**
 
-I welcome scrutiny, independent experimentation, constructive criticism and alternative interpretations. Understanding where these technologies fail is every bit as valuable as discovering where they succeed.
+I welcome collegial and professional scrutiny of this work. I encourage independent experimentation, constructive criticism and alternative interpretations. Understanding where these technologies fail is every bit as valuable as discovering where they succeed.
 
 ### Collaboration and acknowledgments
 
 These projects benefit enormously from collaboration.
 
 **Kevin J. Walsh** is a collaborator on [HOOLIGAN](https://njitkehoe.github.io/#hooligan), our exploration of a distributed computing marketplace encompassing everything from individual workstations to data centers.
+
+**John Cays** collaborates with me on life cycle assessment (LCA), the [MCP connector](https://njitkehoe.github.io/#lca-commons-mcp) and [Focused Knowledge Domain AI](https://njitkehoe.github.io/#focused-knowledge-domain-ai).
 
 Five AI collaborators have contributed to the research, software development, experimental design and technical review.
 

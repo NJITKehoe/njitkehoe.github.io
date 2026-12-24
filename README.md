@@ -28,6 +28,8 @@ When an AI system starts without a worked example, can it find a new way to fram
 
 What materials, energy inputs and emissions does a Portland cement inventory report? This private project uses the Model Context Protocol (MCP) to let AI assistants search the U.S. Life Cycle Inventory database through the [Federal LCA Commons](https://www.lcacommons.gov/). It preserves units and source information so a researcher can check the figures. Calculating environmental impacts is a separate step.
 
+**John Cays** and **Mike Kehoe** collaborate on the life cycle assessment research and the MCP connector.
+
 ## SCOUT Framework
 
 Should a research team reconsider a grant it ruled out last year? SCOUT began with a search for student scholarships. The framework now uses AI to match research projects with grants, equipment funding and calls for papers. It checks sponsor requirements and institutional rules, then shows reviewers what changed since their last decision and where to verify it.
@@ -35,6 +37,8 @@ Should a research team reconsider a grant it ruled out last year? SCOUT began wi
 ## Focused Knowledge Domain AI
 
 How can students check an AI's answer against the sources used in their field? The first prototype focuses on life cycle assessment. A design student can ask whether a dataset for Portland cement covers all the materials in a concrete slab. AnythingLLM retrieves passages from course readings, and [lca-commons-mcp](#lca-commons-mcp) retrieves public inventory records. Both run in Docker. LM Studio runs the language model locally.
+
+**John Cays** and **Mike Kehoe** collaborate on Focused Knowledge Domain AI.
 
 ## A note from the author
 
@@ -50,13 +54,15 @@ One of the broader objectives of this work is to encourage an ongoing conversati
 - **How do we evaluate the quality, accuracy and credibility of its output?**
 - **How can we develop practical, repeatable workflows that incorporate human judgment, verification and accountability?**
 
-I welcome scrutiny, independent experimentation, constructive criticism and alternative interpretations. Understanding where these technologies fail is every bit as valuable as discovering where they succeed.
+I welcome collegial and professional scrutiny of this work. I encourage independent experimentation, constructive criticism and alternative interpretations. Understanding where these technologies fail is every bit as valuable as discovering where they succeed.
 
 ### Collaboration and acknowledgments
 
 These projects benefit enormously from collaboration.
 
 **Kevin J. Walsh** is a collaborator on [HOOLIGAN](https://njitkehoe.github.io/#hooligan), our exploration of a distributed computing marketplace encompassing everything from individual workstations to data centers.
+
+**John Cays** collaborates with me on life cycle assessment (LCA), the [MCP connector](https://njitkehoe.github.io/#lca-commons-mcp) and [Focused Knowledge Domain AI](https://njitkehoe.github.io/#focused-knowledge-domain-ai).
 
 Five AI collaborators have contributed to the research, software development, experimental design and technical review.
 
