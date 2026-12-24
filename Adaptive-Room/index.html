@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101617">
+  <meta name="color-scheme" content="dark">
+  <title>The Adaptive Room · Neural audio research</title>
+  <meta name="description" content="See how a small neural network guides reflections in OctaveVU-Q. Try three signal checks and compare its choices with fixed settings on two passages.">
+  <link rel="canonical" href="https://njitkehoe.github.io/Adaptive-Room/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101617'/%3E%3Cpath d='M6 6L26 16 6 26V6' stroke='%2382dcca' stroke-width='2'/%3E%3Ccircle fill='%23ffbe68' cx='26' cy='16' r='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../OctaveVU-Q/studio.css?v=overview1">
+  <link rel="stylesheet" href="room.css">
+  <script src="room.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the study</a>
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg width="40" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <path d="M4 10 19 3 35 10 19 18 4 10 19 33 35 26 19 18 4 26 19 3 35 26M4 26 19 33 35 10" stroke="#82dcca" stroke-width="1.4"/>
+        <g fill="#82dcca"><circle cx="4" cy="10" r="3"/><circle cx="4" cy="26" r="3"/><circle cx="19" cy="3" r="3"/><circle cx="19" cy="18" r="3"/><circle cx="19" cy="33" r="3"/></g>
+        <g fill="currentColor"><circle cx="35" cy="10" r="4"/><circle cx="35" cy="26" r="4"/></g>
+      </svg>The Adaptive Room
+    </a>
+    <nav aria-label="On this page"><a href="#model">The model</a><a href="#evidence">Evidence</a><a href="#methods">Methods</a></nav>
+    <a class="git" href="../">Portfolio</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap lead">
+      <div class="intro">
+        <p class="eyebrow">Neural audio research</p>
+        <h1 id="title">Can a guitar sound <em>bigger</em> while the singer stays in place?</h1>
+        <p class="summary">Imagine turning three knobs to shape the echoes around a band. In <a href="../OctaveVU-Q/">OctaveVU-Q Studio</a>, <strong>Adaptive</strong> uses a small neural network to adjust them 100 times a second.</p>
+        <p class="status">The network changes the sound. Do listeners prefer it to <strong>Room</strong>, where conventional rules adjust the same knobs? We don’t know yet.</p>
+        <div class="links">
+          <a class="cta" href="../OctaveVU-Q/#listen"><svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 1 16 9 3 17Z"/></svg>Listen in Studio</a>
+          <a class="textlink" href="#evidence">Explore the data <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="fine">Try Room and Adaptive on the same drum hit. The synthesized trio has no singer, so it can’t settle the vocal question.</p>
+      </div>
+      <div class="demo" id="check">
+        <h2>Does “Ready” mean you’ll hear a change?</h2>
+        <p>Ready means Studio accepted an update. A stereo gate controls how much sound reaches the room. Switch among three saved tests to see when it closes.</p>
+        <figure class="deck" aria-labelledby="bench-title">
+          <div class="rack"><span id="bench-title">Signal check</span><span class="lamp">Ready · 29 updates</span></div>
+          <div class="choose" role="group" aria-label="Test input" hidden>
+            <button type="button" aria-pressed="true" data-input="stereo">Stereo tones</button>
+            <button type="button" aria-pressed="false" data-input="mono">Mono tone</button>
+            <button type="button" aria-pressed="false" data-input="silent">Silence</button>
+          </div>
+          <div class="scope" hidden>
+            <svg viewBox="0 0 510 134" aria-hidden="true">
+              <g fill="none" stroke="#31504e" stroke-width=".8"><path d="M0 43H184M0 91H184M352 25H510M352 67H510M352 109H510"/></g>
+              <g fill="none" stroke-width="2" stroke-linejoin="round">
+                <path id="left-wave" stroke="#82dcca"/><path id="right-wave" stroke="#ffbe68"/>
+              </g>
+              <g id="mesh"></g><g id="leads"></g>
+            </svg>
+            <div><span>Stereo input</span><span>Network</span><span>Three controls</span></div>
+          </div>
+          <div class="display" role="table" aria-label="Stereo tones, measured gains">
+            <div class="key" role="row"><span role="columnheader">Band</span><span role="columnheader">Network</span><span role="columnheader">After gate</span></div>
+            <div class="meter" role="row"><span role="rowheader">Low</span><span role="cell">98.6%</span><span role="cell">17.0%</span></div>
+            <div class="meter" role="row"><span role="rowheader">Mid</span><span role="cell">99.3%</span><span role="cell">14.1%</span></div>
+            <div class="meter" role="row"><span role="rowheader">High</span><span role="cell">97.7%</span><span role="cell">18.6%</span></div>
+          </div>
+          <figcaption id="verdict" aria-live="polite"><strong>Reflections present.</strong> The two channels differ. The stereo gate lets some of the signal reach the room.</figcaption>
+        </figure>
+        <p class="fine">Silent demo · Studio 2.2 Alpha 5 · <a href="#bench">How to read the meters</a></p>
+        <noscript><p>The meters show stereo tones. With the same tone on both channels the gate closed. With silence the network skipped prediction. All three tests reported Ready.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="model" class="wrap block">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Inside the model</p>
+    <h2>What do those three knobs control?</h2>
+    <p class="summary">A guitar note reaches you first. A little later you hear it bounce off the walls. Studio creates those reflections in software. Each knob sets how much of one frequency range feeds that virtual room.</p>
+    <ol class="flow">
+      <li><div class="step">01 <span>Read the mix</span></div><h3>18 measurements</h3><p>Every 10 milliseconds, Studio looks back over 20 milliseconds of music. It measures where the energy sits, how the channels differ and how fast the sound changes.</p></li>
+      <li><div class="step">02 <span>Make a prediction</span></div><h3>24 hidden neurons</h3><p>We taught a network to favor backing instruments over the lead and bass in synthesized mixes. It uses what it learned to choose the three settings on the computer’s CPU.</p></li>
+      <li><div class="step">03 <span>Feed the room</span></div><h3>3 reflection levels</h3><p>The controls shape low, middle and high frequencies. A stereo gate can turn all three down together. Sound shared by the left and right channels feeds the reflections.</p></li>
+    </ol>
+    <p class="takeaway"><strong>The catch</strong> &nbsp; When voice and guitar overlap in the same band, one knob affects both. Turning it up can widen the voice along with the guitar.</p>
+  </section>
+
+  <div class="band">
+    <section class="wrap block" id="evidence">
+      <p class="eyebrow">02 &nbsp; / &nbsp; Measured controls</p>
+      <h2>Could three fixed settings do the same job?</h2>
+      <p class="summary">Even if you leave the knobs alone, the gate can make the bars move. We took the average settings from one play of each passage. On a repeat, we compared Adaptive with those fixed settings using the same changing gate.</p>
+      <div class="comparison">
+        <div>
+          <h3>Two passages, two different results</h3>
+          <p>In <strong>Passage A</strong>, the gate stayed open. At 14.6 seconds the middle control fell to 47.5% while the fixed setting held at 66.9%.</p>
+          <p>In <strong>Passage B</strong>, the gate did much of the work. The two middle-band lines almost overlap.</p>
+          <p class="takeaway">These lines show control settings. The comparison can’t tell us whether the differences were audible.</p>
+          <a class="textlink" href="controls.csv" download>Download the measurements (CSV) ↓</a>
+        </div>
+        <figure class="plot" id="plot">
+          <div id="explore" hidden>
+            <div class="toolbar">
+              <div class="choose" role="group" aria-label="Musical passage">
+                <button type="button" aria-pressed="true" data-passage="A">Passage A</button>
+                <button type="button" aria-pressed="false" data-passage="B">Passage B</button>
+              </div>
+              <div class="choose" role="group" aria-label="Frequency band">
+                <button type="button" aria-pressed="false" data-band="low">Low</button>
+                <button type="button" aria-pressed="true" data-band="mid">Mid</button>
+                <button type="button" aria-pressed="false" data-band="high">High</button>
+              </div>
+            </div>
+            <div class="legend"><span>Adaptive + gate</span><span>Fixed + gate</span></div>
+            <div class="graph">
+              <div class="axis"><span>100%</span><span>50%</span><span>0%</span></div>
+              <div>
+                <svg viewBox="0 0 490 180" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="grid" d="M0 0H490M0 45H490M0 90H490M0 135H490M0 180H490"/>
+                  <path id="learned"/><path id="fixed"/><path id="cursor"/>
+                </svg>
+                <input type="range" min="0" max="98" value="72" id="position" aria-label="Inspect a 200 millisecond window">
+                <div class="axis"><span>0.2 s</span><span>10 s</span><span>19.8 s</span></div>
+              </div>
+            </div>
+            <output id="point" for="position"></output>
+            <p id="result" aria-live="polite"></p>
+          </div>
+          <figcaption id="fallback">Average middle-band gap in percentage points &nbsp; <strong>A &nbsp; 6.22</strong> &nbsp; · &nbsp; <strong>B &nbsp; 0.62</strong></figcaption>
+          <p class="fine">Each point averages 200 ms. The percentages show how far the controls are open. A move from 50% to 60% is 10 percentage points. <a href="#comparison-method">Calculation and results</a></p>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap block" id="listening">
+    <p class="eyebrow">03 &nbsp; / &nbsp; Listening</p>
+    <h2>What would count as better?</h2>
+    <div class="study">
+      <div>
+        <h3>A fuller guitar, a steady voice</h3>
+        <p>One listener switched between Direct and Adaptive with the controls visible. On one song the guitar stayed in the background. On another the voice and cymbals sounded wider, but any gain in guitar depth was hard to pin down.</p>
+        <p>On a third song the drums sounded livelier. We measured how sharply the volume rose in the first 5 milliseconds of 59 attacks. The median change was small, −0.13 dB. We measured the whole mix and couldn’t isolate the drums.</p>
+        <a class="textlink" href="../OctaveVU-Q/research.html#listening">Read the track-by-track observations →</a>
+      </div>
+      <div class="finding">
+        <h3>Can you tell the two rooms apart?</h3>
+        <p><strong>Direct</strong> turns the room off. Comparing it with Adaptive tells us about adding reflections. Comparing <strong>Room</strong> with <strong>Adaptive</strong> keeps the virtual room the same and tests how the knobs are set.</p>
+        <p>In the blind test, listen for the space after a drum hit and the position of the bass. Can you identify which version you heard? Which do you prefer? A tie is useful too.</p>
+        <a class="textlink" href="../OctaveVU-Q/Listening-Test/Compare.html">Try the blind piano trio comparison →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="wrap block methods" id="methods">
+      <p class="eyebrow">04 &nbsp; / &nbsp; Methods and limitations</p>
+      <h2>How did we check the network?</h2>
+      <p>Studio 2.2 Alpha 5 &nbsp; · &nbsp; Research update, 24 December 2026</p>
+      <details id="bench"><summary>Why did all three tests say Ready?</summary>
+        <p>Each test started with an empty room and ran for 300 ms at 48 kHz with Amount at 100%. The engine accepted 29 updates with zero missed intervals in each run. Ready tells us that it accepted a result. The worker can return zeros without running the predictor.</p>
+        <p>The drawing illustrates the signal path. The meter values are snapshots of the last network result and the final smoothed settings after the gate. The peak measures the largest absolute value of the room signal across the entire run, before matching or limiting.</p>
+        <table>
+          <caption>Test signals in memory, with no speaker output</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Prediction</th><th scope="col">Peak return</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Different tones</th><td>Ran</td><td>0.01343</td></tr>
+            <tr><th scope="row">Same tone</th><td>Ran</td><td>0</td></tr>
+            <tr><th scope="row">Silence</th><td>Skipped</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Peak values use a linear scale with 1 as full scale. With sample index <i>n</i> starting at zero, the left tone was 0.1 sin(0.083<i>n</i>). The right tone was either identical or 0.12 sin(0.085<i>n</i>). This page displays saved measurements. It performs no live inference or microphone capture.</p>
+      </details>
+      <details id="training"><summary>What did the model learn from six minutes of synthetic audio?</summary>
+        <p>We generated 720 half-second scenes for training and 120 more for validation. Scenes combined a pitched lead, bass, detuned chords and percussion, sometimes omitting a part. We varied pitch, placement and timing. No commercial tracks or human vocals entered training.</p>
+        <p>We chose to protect the lead and bass. In each band we calculated the backing share <i>p</i> of the separate parts’ shared-channel energy, pulling low-energy estimates toward the overall share. The target gain was <code>0.07 + 0.89 × √p</code>. A solo guitar could play a different role from the one we assumed.</p>
+        <p>After exclusions we had 34,245 overlapping training windows and 5,707 validation windows from separate scenes. We trained a feed-forward network for 36 epochs on a GPU. Its 18 inputs feed 24 tanh units and three sigmoid outputs. The 531 learned values take 2,124 bytes. They stay fixed during playback.</p>
+        <table>
+          <caption>Mean absolute error in predicted gain, lower is better</caption>
+          <thead><tr><th scope="col">Target band</th><th scope="col">Band mean</th><th scope="col">Network</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">200–650 Hz</th><td>0.333</td><td>0.101</td></tr>
+            <tr><th scope="row">650 Hz–2.5 kHz</th><td>0.300</td><td>0.075</td></tr>
+            <tr><th scope="row">2.5–8 kHz</th><td>0.282</td><td>0.079</td></tr>
+          </tbody>
+        </table>
+        <p>The baseline always predicted each band’s validation mean. Both sets came from the same generator. These errors measure how closely the network learned our targets. They say little about listening quality on unfamiliar records.</p>
+        <p>We shuffled each group of measurements across windows 20 times, holding the targets fixed. Average error rose from 0.085 to 0.221 when we shuffled frequency distribution and to 0.155 when we shuffled stereo information. Shuffling can create unlikely combinations of inputs.</p>
+      </details>
+      <details id="audio"><summary>How do we know the learned values change the audio?</summary>
+        <p>We tested a copy with all 531 learned values set to zero. That fixes each active output at 0.5. Direct, Wide and Room gave identical samples with either model. Only Adaptive changed. The CPU predictions in two Alpha 5 builds also agreed with saved GPU predictions to within 0.000000283 on every validation window.</p>
+        <p>A separate guitar and flute test found almost no advantage in keeping the lead flute out of the reflections. The ratio of flute to guitar energy was +7.92 dB with Room and +7.90 dB with Adaptive. Microphone bleed limits that comparison.</p>
+        <p>The virtual room filters the average of the left and right channels. The first filter rolls off bass around 230 Hz. Reflections arrive 12.7 to 34.7 ms after the signal enters the room, followed by a diffuse tail. Studio adds the return on the left and subtracts it on the right. It cancels in the digital mono average before level matching and limiting.</p>
+        <p>The CPU normally hands off an estimate at the next 10 ms interval. After more than five stale intervals the new room feed fades. The original music continues. The 40 ms switching fade overlaps the buildup of reflections. The time from a click to the speakers remains unmeasured.</p>
+      </details>
+      <details id="comparison-method"><summary>How did the fixed settings compare across all three bands?</summary>
+        <p>We used two stereo music passages. For each, we ran an earlier and a later 20-second input through Adaptive offline at 100% Amount. We dropped the first 200 ms of each run to reduce startup effects. Each remaining window stores the average gate and the average of each band control after gating.</p>
+        <p>For each band, divide the sum of the earlier control readings by the sum of the earlier gate readings. This weights the average toward moments when the gate was open. Multiply this fixed value by each later gate reading. Average the absolute differences from the later Adaptive readings and multiply by 100.</p>
+        <p>In the CSV, time marks the start of each window in seconds. Gate, low, mid and high are on a 0 to 1 scale. Both lines use the same gate. Conventional Room adjusts the controls using rules and is a separate comparison.</p>
+        <table>
+          <caption>Mean absolute gap in percentage points, 99 windows per passage</caption>
+          <thead><tr><th scope="col">Passage</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td>4.30</td><td>6.22</td><td>7.54</td></tr><tr><th scope="row">B</th><td>0.25</td><td>0.62</td><td>2.37</td></tr></tbody>
+        </table>
+        <p>The later gate averaged nearly 1.00 on A and 0.392 on B. A lower gate can shrink the gap. Each passage had its own settings derived from similar music. The averages hide faster variations. We compared the controls only and rendered no fixed-setting audio for this test.</p>
+        <a href="controls.csv" download>Download both passes for each passage (CSV)</a>
+      </details>
+      <details id="next"><summary>What would change our minds?</summary>
+        <p>Compare the learned controls with conventional Room, fixed controls and the same sequence of controls shifted in time. Use identical passages at matched loudness, hide the labels and include a repeated version. Rate detection and preference separately. If the learned timing offers no repeatable benefit, simpler controls may be enough.</p>
+        <p>With separate instrument tracks we could also compare feeding the whole mix into the room against feeding only the backing. That could reveal whether the three shared controls can do the job even with perfect knowledge of the parts. These tests are proposals.</p>
+      </details>
+      <details id="credits"><summary>Who worked on this study?</summary>
+        <p>Mike Kehoe directs the research and made the listening judgments. OpenAI Codex (Otis) developed Studio’s Adaptive controller, trained it and ran the analyses. Claude Opus 5.5 challenged the need for changing settings. Qwen4 proposed frequency-specific controls. Gemma 4 advised on listening comparisons. Ministral 3 advised on monitoring the real-time worker.</p>
+        <p>Claude Code, LM Studio and LM Link supported written reviews. The reviewers did not hear the music. Only the small trained controller runs in Adaptive during playback.</p>
+        <a href="https://github.com/NJITKehoe/njitkehoe.github.io#octavevu-q-credits">Full project credits →</a>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <span>The Adaptive Room &nbsp; / &nbsp; Neural audio research</span>
+  <a href="../OctaveVU-Q/">OctaveVU-Q Studio</a>
+  <a href="../">Research portfolio</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* The study shares Studio's typography, header and palette. */
+[hidden] { display: none !important }
+:root { --screen: #0c1415; --warm: #ffc477 }
+a { text-underline-offset: 4px }
+.summary a, .fine a { color: var(--mint); text-decoration: underline }
+.hero {
+  background: radial-gradient(ellipse at 78% 48%, #1f3837 0, transparent 56%),
+              linear-gradient(115deg, #12191a, #131e20);
+}
+.lead { grid-template-columns: minmax(0,.98fr) minmax(0,1.02fr); gap: 5%; padding-block: clamp(44px,4.7vw,76px) }
+.intro .summary { margin: 0 }
+.intro .status { font-size: 17px; margin-top: 1.2em }
+.intro .fine { max-width: 51ch; margin-top: 14px }
+.intro h1 { max-width: 17ch; font-size: clamp(43px,4.28vw,65px); line-height: 1.06 }
+.links { margin-top: 26px }
+.links .cta { gap: 10px }
+.demo > p:first-of-type { margin-bottom: 17px; line-height: 1.5 }
+.demo > .fine { margin-top: 16px; text-align: center }
+figure { margin: 0; min-width: 0 }
+.deck { padding: 0 4% 3.5% }
+.rack { padding-block: 14px }
+.rack .lamp { color: var(--mint); letter-spacing: 1px }
+.lamp::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px #82dcca80; margin-right: 8px }
+.choose { display: flex; padding: 4px; gap: 4px; border-radius: 8px; background: #0d1415; border: 1px solid #465557 }
+.choose button { flex: 1; padding: 9px 8px; min-height: 40px; color: #c7d2d0; font-size: 15px; font-weight: 600; line-height: 1.25; border-radius: 4px }
+.choose button[aria-pressed="true"] { background: var(--mint); color: #0e2826; box-shadow: inset 0 1px 0 #fff5 }
+button:focus-visible { outline-offset: 1px }
+.scope { background: radial-gradient(ellipse at 50% 50%, #1e3735a0, transparent 76%), linear-gradient(#87b3a50d 1px, transparent 1px), linear-gradient(90deg,#87b3a50d 1px, transparent 1px), var(--screen); background-size: auto, 22px 22px, 22px 22px, auto; border: 1px solid #0d1112; border-radius: 6px; margin: 14px 0 12px; box-shadow: inset 0 2px 8px #0009, 0 1px #ffffff30; padding: 7px 2.7% 10px }
+.scope svg { width: 100%; display: block; overflow: visible }
+.scope div { display: flex; justify-content: space-between; color: #b5cbc7; font: 12px/1.3 var(--mono); padding-top: 4px }
+.scope span { flex: 1 }
+.scope span:nth-child(2) { text-align: center }
+.scope span:last-child { text-align: right }
+#left-wave, #right-wave { filter: drop-shadow(0 0 3px #9debd840) }
+.display { font: 15px/1.4 var(--mono); font-variant-numeric: tabular-nums }
+.display > div { display: grid; align-items: center; grid-template-columns: 15% 40% 41%; gap: 2%; padding-block: 2px }
+.display .key { color: #bdcaca; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; text-align: right; padding-bottom: 5px }
+.key span:first-child { text-align: left }
+.meter span+span { display: flex; align-items: center; gap: 8px; justify-content: end; color: var(--warm) }
+.meter span:last-child { color: var(--mint) }
+.meter b { color: inherit; font-weight: 400; text-align: right; width: 5ch }
+.meter i { flex: 1; height: 10px; background: linear-gradient(90deg,currentColor var(--v),#445051 var(--v)); mask-image: repeating-linear-gradient(90deg,#000 0 4%,transparent 4% 5%) }
+.deck figcaption { margin-top: 14px; padding-top: 11px; border-top: 1px solid #425154; color: #c4d4d1; line-height: 1.45; font-size: 15px; min-height: 4em }
+#verdict strong { color: var(--paper) }
+h2 { text-wrap: balance }
+.block > .summary { max-width: 78ch }
+.flow { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; list-style: none; padding: 0; margin: 34px 0 27px }
+.flow li { position: relative; padding-top: 16px; border-top: 1px solid #46605d }
+.flow li+li::before { content: "→"; position: absolute; color: var(--mint); top: -17px; left: -12%; font: 24px/1.2 var(--mono) }
+.step { font: 600 13px/1.4 var(--mono); letter-spacing: 1px; color: var(--mint); text-transform: uppercase; margin-bottom: 12px }
+.step span { padding-left: 8px; color: #becdcb }
+.flow h3 { font-size: clamp(21px,2vw,27px) }
+.flow p { font-size: 16px; margin: 0 }
+.takeaway { border-left: 3px solid var(--gold); margin: 20px 0; padding: 2px 0 2px 18px; color: #ced9d7 }
+#model .takeaway { max-width: 84ch; margin-bottom: 0 }
+.comparison { margin-top: 32px; display: grid; grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr); gap: 5%; align-items: center }
+.comparison h3, #listening h3 { margin-bottom: .75em }
+.plot { border: 1px solid #405355; border-radius: 10px; background: #101819; padding: clamp(15px,2.1vw,28px) }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between }
+.toolbar .choose { flex: 1 0 auto; min-width: 0 }
+.toolbar button { padding-inline: 12px; white-space: nowrap; font-size: 14px }
+.legend { display: flex; align-items: center; justify-content: space-between; color: var(--mint); margin: 18px 0 22px; font: 14px/1.3 var(--mono) }
+.legend span { display: flex; align-items: center; gap: 8px }
+.legend span::before { content: ""; width: 26px; border-bottom: 3px solid }
+.legend span+span { color: var(--warm) }
+.legend span+span::before { border-bottom-style: dashed }
+.graph { display: grid; grid-template-columns: 5ch minmax(0,1fr); gap: 14px; font: 13px/1 var(--mono); color: #c2cecb }
+.graph svg { display: block; width: calc(100% - 16px); height: clamp(165px,15vw,225px); overflow: visible; margin-inline: 8px }
+.graph path { vector-effect: non-scaling-stroke; fill: none; stroke-linejoin: round }
+.grid { stroke: #405252; stroke-width: 1 }
+#learned { stroke: var(--mint); stroke-width: 3.2 }
+#fixed { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 7 5 }
+#cursor { stroke: var(--paper); stroke-width: 1.5; opacity: .88 }
+#position { width: 100%; display: block; margin-top: 4px; height: 32px; accent-color: var(--paper) }
+.axis { display: flex; justify-content: space-between }
+.graph > .axis { flex-direction: column; padding-bottom: 49px; text-align: right; margin-block: -5px }
+#point { font: 14px/1.5 var(--mono); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 20px 0 12px }
+#point span:nth-child(2) { color: var(--mint) }
+#point span:nth-child(3) { color: var(--warm) }
+#result, #fallback { font-size: 16px; border-top: 1px solid var(--line); margin: 0 0 6px; padding-top: 13px }
+.study { gap: 6%; align-items: center }
+.finding { background: #1c2829 }
+.methods details { margin-top: 0; border-bottom: 0 }
+.methods summary { font-size: clamp(17px,1.55vw,21px); letter-spacing: -.015em; padding: 3px 0 }
+.methods p, table { max-width: 76ch }
+code { font-family: var(--mono); color: var(--paper) }
+table { width: 100%; text-align: right; font-size: 16px; margin: 24px 0; border-collapse: collapse; font-variant-numeric: tabular-nums }
+caption { text-align: left; color: #c8d3ce; margin-bottom: 8px }
+th,td { font-weight: 400; padding: 10px 6px; border-bottom: 1px solid #415152 }
+th:first-child { text-align: left; padding-left: 0 }
+thead th { font-weight: 600; color: var(--mint) }
+@media (max-width: 1100px) {
+  .lead { gap: 4% }
+  .toolbar .choose { flex-basis: 100% }
+  .links a { font-size: 15px }
+}
+@media (max-width: 960px) {
+  .lead, .comparison { grid-template-columns: minmax(0,1fr); gap: 36px }
+  .intro, .demo { max-width: none; width: 100% }
+  .wrap { width: min(90%,710px) }
+  .intro h1 { font-size: clamp(39px,6.9vw,56px); max-width: 22ch }
+  .flow { gap: 4% }
+  .flow li+li::before { display: none }
+  .toolbar .choose { flex-basis: auto }
+  .comparison { gap: 24px }
+  .scope svg { max-height: 152px }
+}
+@media (max-width: 760px) {
+  .lead { padding-block: 36px }
+  .flow { display: block; margin-block: 22px }
+  .flow li { padding-block: 18px }
+  .step { margin-bottom: 7px }
+  .flow li:last-child { padding-bottom: 0 }
+  .study { gap: 28px }
+  .bar nav { justify-content: space-around; font-size: 15px }
+  .methods details { padding: 14px 0 }
+}
+@media (max-width: 550px) {
+  .intro .status { font-size: 16px }
+  .brand { font-size: 18px }
+  .links { gap: 10px 16px }
+  .scope div { font-size: 10px }
+  .choose button { font-size: 13px; padding-inline: 4px }
+  .rack .lamp { letter-spacing: .4px }
+  .display { font-size: 13px }
+  .display .key { font-size: 10px; letter-spacing: .75px }
+  .deck figcaption { font-size: 14px }
+  .meter span+span { gap: 4px }
+  .toolbar .choose { flex-basis: 100% }
+  .legend, #point { font-size: 12px }
+  .graph { font-size: 11px; gap: 4px }
+  .methods table { font-size: 14px }
+  td,th { padding-inline: 3px }
+  .methods p { font-size: 16px }
+}
+@media (max-width: 375px) {
+  .legend span::before { width: 15px }
+  .legend span { gap: 4px }
+  .legend { font-size: 11px }
+  .bar .brand { font-size: 16px }
+  .links a { font-size: 14px }
+  .bar .git { font-size: 13px }
+  .scope div { font-size: 9px }
+  .scope span:first-child { flex: .85 }
+  .scope span:last-child { flex: 1.1 }
+  .rack { font-size: 9px }
+  .intro h1 { font-size: 35px }
+}

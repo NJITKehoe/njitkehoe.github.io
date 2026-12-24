@@ -62,6 +62,7 @@ li::marker{color:var(--gold);font-family:var(--mono)}
 <h2>What does the model control?</h2>
 <p>Imagine turning three knobs that send bass, midrange and treble into a virtual room. In <strong>Room</strong>, conventional rules set those levels. In <strong>Adaptive</strong>, a small neural network estimates the settings from the stereo mix. Both use the same reflections. <strong>Direct</strong> turns Spatial off.</p>
 <p>The aim is to give the band more space while preserving the original positions of the performers. The model has no separate vocal track. It can widen a voice along with the instruments.</p>
+<p><a class="textlink" href="../Adaptive-Room/">Explore The Adaptive Room <span aria-hidden="true">→</span></a> Follow the network’s decisions from the input to the reflections.</p>
 <details><summary>Inside the model and the test with fixed settings</summary>
 <p>We trained the network on synthetic mixtures. It runs on the CPU during playback. Every 10 ms it takes 18 measurements from the recent stereo signal. A hidden layer of 24 units feeds three outputs. The network has 531 trained parameters. A shared gate can reduce the amount reaching the reflections in either mode.</p>
 <p>We compared two builds. In one, all 531 parameters were zero, fixing each active output at 0.5. Direct, Wide and Room rendered identical samples in both builds. Only Adaptive differed. Both versions passed the usual rendering checks, so those checks alone could miss a fixed controller.</p></details>

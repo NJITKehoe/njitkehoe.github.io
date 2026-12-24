@@ -2,13 +2,19 @@
 
 **[Open the research portfolio](https://njitkehoe.github.io/)**
 
-Explore six projects in audio, distributed computing and applied AI, from a blind listening test to a teaching prototype that helps design students check an AI's answers against course readings.
+Explore seven research topics in audio, distributed computing and applied AI, from a blind listening test to a teaching prototype that helps design students check an AI's answers against course readings.
 
 ## OctaveVU-Q Studio
 
 Can a stereo mix sound wider while the voice stays centered? Compare four versions of a piano trio, then [read the listening notes and measurements on three recordings with vocals](https://njitkehoe.github.io/OctaveVU-Q/research.html). A blind comparison on vocals remains open.
 
 [Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/) · [Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [See screenshots and research notes](OctaveVU-Q/README.md) · [Project credits](#octavevu-q-credits)
+
+## The Adaptive Room
+
+Can a neural network give a guitar more presence without moving the singer? Every 10 milliseconds, a small network in OctaveVU-Q Studio adjusts three levels feeding a virtual room. Replacing its predictions with fixed values changed the audio. We’re still testing whether listeners prefer Adaptive to the same room controlled by conventional rules.
+
+[Explore the neural audio study](https://njitkehoe.github.io/Adaptive-Room/) · [Compare two measured passages](https://njitkehoe.github.io/Adaptive-Room/#evidence) · [Read the methods](https://njitkehoe.github.io/Adaptive-Room/#methods)
 
 ## HOOLIGAN
 
@@ -46,4 +52,4 @@ How can students check an AI's answer against the sources used in their field? T
 
 ## Website files
 
-The [portfolio homepage](index.html) and [stylesheet](portfolio.css) live at the root of this repository. The [OctaveVU-Q folder](OctaveVU-Q/) contains its own [homepage](OctaveVU-Q/index.html), listening demonstrations and guides. The desktop application, trained model and MCP server code remain private.
+The [portfolio homepage](index.html) and [stylesheet](portfolio.css) live at the root of this repository. The [OctaveVU-Q folder](OctaveVU-Q/) contains its own [homepage](OctaveVU-Q/index.html), listening demonstrations and guides. [The Adaptive Room](Adaptive-Room/) contains the neural audio study and its measurement tables. The desktop application, trained model and MCP server code remain private.
