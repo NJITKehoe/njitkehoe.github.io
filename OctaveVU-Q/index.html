@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101617">
 <meta name="color-scheme" content="dark">
 <title>OctaveVU-Q Studio · Audio Intelligence Research</title>
-<meta name="description" content="Explore stereo width with matched audio examples, a guide to VB-Audio Matrix Coconut routing and the evidence behind OctaveVU-Q Studio.">
+<meta name="description" content="Compare four stereo mixes, explore the Windows signal path and see what one listener heard and what Alpha 5 changed on three recordings.">
 <meta property="og:image" content="https://njitkehoe.github.io/OctaveVU-Q/images/SpatialAdaptive.png">
 <link rel="stylesheet" href="studio.css">
 <script src="studio.js" defer></script>
@@ -23,7 +23,7 @@
 <div class="intro">
 <p class="eyebrow">Audio intelligence research</p>
 <h1>Can a stereo mix sound <em>wider</em> while the voice stays put?</h1>
-<p class="summary">OctaveVU-Q Studio measures stereo sound and tests ways to give a recording more space. Compare four versions of the same piano, bass and drum passage by ear.</p>
+<p class="summary">Follow the piano, bass and drums through four versions of the same passage. This example has no singer. Our <a class="textlink" href="research.html">listening notes on three records</a> explore what happens when the vocals come in.</p>
 <div class="links"><a class="cta" href="OctaveVU-Q-Listening-Room.html">Open the Listening Room <span aria-hidden="true">↗</span></a><a class="textlink" href="Listening-Test/Compare.html">Try the blind test <span aria-hidden="true">→</span></a></div>
 </div>
 <div class="demo">
@@ -69,7 +69,7 @@
 <div><h3>Set up one stereo return</h3><p>Install VB-Audio Matrix Coconut separately. In Windows Volume Mixer, set your player’s output to <b>VBMatrix In 1</b>. In Coconut, patch In 1 to Out 1 and In 2 to Creative ASIO Front L/R. Keep left and right paired. These bus numbers match the research setup.</p>
 <p>Mute other Studio returns and disconnect the direct In 1 to speaker path. <strong>Never feed In 2 back to Out 1.</strong> That creates a feedback loop. Out 2 is an optional measurement copy of the return. Keep it out of Studio’s input.</p></div>
 <div><h3>Check the route by ear</h3><p>In Studio, choose <b>Process</b>, source <b>VBMatrix Out 1</b> and return <b>VBMatrix In 2</b>. Begin muted with trim at −24 dB and low speaker volume. Start music, check <b>IN</b>, then select <b>Muted / Play</b> and confirm. Once audible, press <kbd>Esc</kbd>. The music should stop after the buffer drains. If it continues, find the parallel feed before comparing effects.</p>
-<p>For dry listening on this route, stay in Process, re-arm playback and press <kbd>B</kbd> for master bypass. Check both A and B snapshots. With bypass off, <kbd>7</kbd> opens Spatial and <kbd>S</kbd> switches that effect.</p></div>
+<p>For master bypass press <kbd>B</kbd> in Process. To compare Spatial alone, leave master bypass off, press <kbd>7</kbd> and use <kbd>S</kbd> to switch between Direct and the selected effect. Keep EQ and warmth fixed. <a class="textlink" href="research.html#timing">Why can the switch sound late?</a></p></div>
 </div>
 <p class="fine">The diagram illustrates the Windows setup. Switching views here leaves your audio settings alone. For the browser examples, bypass any live processing to avoid applying effects twice.</p>
 <details><summary>Why are the meters moving if I can’t hear the effect?</summary><p><b>IN</b> shows the incoming music. <b>OUT</b> is measured before trim and mute, so it can move in silence. <b>RETURN</b> shows samples sent to Windows. If RETURN moves but the speakers stay silent, check Coconut’s In 2 patch and the hardware output. If the original song plays through a Studio mute, a different path is still audible.</p><a href="OctaveVU-Q-Listening-Room.html#route">Read the meter reference →</a></details>
@@ -87,7 +87,19 @@
 </div></section>
 <section class="wrap block" id="research"><p class="eyebrow">03 &nbsp; / &nbsp; Research findings</p>
 <h2>Does Adaptive help?</h2>
+<p class="summary">The Ramones passage showed the largest measured increase in stereo difference. The clearest change one listener heard was in the vocals and percussion. On the Who’s “Eminence Front,” the drums sounded livelier even though the measured attacks hardly changed.</p>
 <div class="study"><div>
+<h3>Can a guitar gain depth while the lead stays focused?</h3>
+<p>On the Misfits’ “Dig Up Her Bones,” the voice stayed up front and the guitar stayed behind it. On the Ramones track, raising Amount widened the voice and upper percussion. The listener was unsure whether the guitar gained depth.</p>
+<p>These were open comparisons with Direct. A blind test against Room on recorded vocals is still ahead.</p>
+<a class="textlink" href="research.html">Read the listening results and measurements →</a></div>
+<div class="finding"><h3>Did the drum attacks get stronger?</h3>
+<p>“Eminence Front” · Adaptive 100% versus Direct</p>
+<dl><div><dt>Attacks in the mix</dt><dd>59</dd></div><div><dt>Median change in rise</dt><dd>−0.13 dB</dd></div></dl>
+<p>The listener heard more air. Across these brief attacks, the first 5 ms barely changed relative to the preceding 20 ms. The test covered the whole mix.</p>
+<a class="textlink" href="research.html#attacks">How we compared attacks →</a></div></div>
+<div class="study"><div>
+<h3>What did the trained model change?</h3>
 <p>Both versions use the same virtual room. Room sets how much sound feeds the reflections using conventional rules. Can Adaptive make better choices as the music changes?</p>
 <p>Alpha 5 uses a neural network with 531 parameters to control three reflection levels. It learned from synthetic mixtures and runs locally on the CPU. Replacing its weights with zeros changed only Adaptive. That tells us the weights affect the audio. Do they make the result better?</p>
 <details><summary>How did the substitution test work?</summary><p>One build used the trained network. In the other, all 531 parameters were set to zero, so each active output was fixed at 0.5. Direct, Wide and Room produced identical samples in both builds. Only Adaptive differed. Both versions passed the ordinary rendering checks.</p></details></div>
@@ -95,11 +107,11 @@
 <dl><div><dt>Room</dt><dd>+7.92 dB</dd></div><div><dt>Adaptive</dt><dd>+7.90 dB</dd></div></dl>
 <p>The 0.02 dB difference was negligible. Whether listeners prefer Adaptive on real vocals remains an open question.</p>
 <details><summary>What did the comparison measure?</summary><p>The detector received the same stereo mix throughout. Separate flute and guitar recordings helped estimate how much of each part reached the reflections. Microphone bleed limits the comparison. It cannot establish whether a voice stays centered.</p></details></div></div>
-<div class="resources"><a href="OctaveVU-Q-Listening-Room.html#spatial">Spatial guide →</a><a href="listening-plan.html">Listening plan →</a><a href="OctaveVU-Q-Listening-Room.html#bench">Bench measurements →</a></div>
+<div class="resources"><a href="research.html#measurements">Spatial measurements →</a><a href="research.html#timing">Switching guide →</a><a href="listening-plan.html">Listening plan →</a><a href="OctaveVU-Q-Listening-Room.html#bench">Warmth benchmarks →</a></div>
 </section>
 <section class="band" id="listen"><div class="wrap block build">
 <div><p class="eyebrow">04 &nbsp; / &nbsp; Listening test</p><h2>Can you hear the difference?</h2>
-<p>Listen to the same 20.2-second passage without seeing which room is active. Choose the version you prefer, then try identifying it in a blind ABX test. The examples play in your browser. Start quietly and bypass any extra processing.</p></div>
+<p>Compare Room and Adaptive at 60% Amount on the same 20.2-second piano trio. Try 16 blind ABX trials followed by a preference choice, or just pick the version you prefer. The test measures what you can hear on this instrumental passage. It cannot establish whether a singer stays in place. Start quietly and bypass extra processing.</p></div>
 <div class="actions"><a class="cta" href="Listening-Test/Compare.html">Start the blind test <span aria-hidden="true">→</span></a><a class="textlink" href="OctaveVU-Q-Listening-Room.html#practice">Try the listening exercises →</a></div>
 </div></section>
 </main>

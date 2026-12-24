@@ -1,0 +1,12 @@
+artist,track,seconds,render,amount_pct,added_rms_pct_before_match,output_rms_dbfs,output_lr_correlation,output_side_change_vs_direct_db
+Misfits,Dig Up Her Bones,20,Direct,,0.00,-21.805,0.470,0.000
+Misfits,Dig Up Her Bones,20,Adaptive,60,11.33,-21.804,0.449,0.167
+Misfits,Dig Up Her Bones,20,Adaptive,100,18.89,-21.801,0.416,0.422
+Ramones,My Brain Is Hanging Upside Down (Bonzo Goes to Bitburg),20,Direct,,0.00,-22.946,0.901,0.000
+Ramones,My Brain Is Hanging Upside Down (Bonzo Goes to Bitburg),20,Room,60,12.53,-22.945,0.870,1.159
+Ramones,My Brain Is Hanging Upside Down (Bonzo Goes to Bitburg),20,Adaptive,60,12.77,-22.945,0.869,1.190
+Ramones,My Brain Is Hanging Upside Down (Bonzo Goes to Bitburg),20,Adaptive,100,21.28,-22.944,0.817,2.653
+The Who,Eminence Front,20,Direct,,0.00,-28.471,0.219,0.000
+The Who,Eminence Front,20,Room,60,6.89,-28.471,0.211,0.044
+The Who,Eminence Front,20,Adaptive,60,8.75,-28.470,0.207,0.069
+The Who,Eminence Front,20,Adaptive,100,14.58,-28.465,0.188,0.170

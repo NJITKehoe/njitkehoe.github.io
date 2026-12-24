@@ -6,7 +6,7 @@ Explore six projects in audio, distributed computing and applied AI, from a blin
 
 ## OctaveVU-Q Studio
 
-Can a stereo mix sound wider while the voice stays centered? Compare four versions of a short instrumental recording, then try a blind listening test. The question about vocals remains open.
+Can a stereo mix sound wider while the voice stays centered? Compare four versions of a piano trio, then [read the listening notes and measurements on three recordings with vocals](https://njitkehoe.github.io/OctaveVU-Q/research.html). A blind comparison on vocals remains open.
 
 [Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/) · [Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [See screenshots and research notes](OctaveVU-Q/README.md)
 

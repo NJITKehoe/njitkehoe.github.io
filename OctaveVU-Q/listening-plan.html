@@ -40,8 +40,8 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 </head>
 <body>
 <main id="top">
-<header><span class="brand">OctaveVU-Q <small>Studio / 2.2</small></span><span class="label">Alpha 5 &nbsp; / &nbsp; Stereo listening plan &nbsp; / &nbsp; Rev 2 &nbsp; / &nbsp; 22 Dec 2026</span></header>
-<nav aria-label="Contents"><a href="#signal">01 Signal</a><a href="#experiment">02 Experiment</a><a href="#engine">03 Engine</a><a href="#listening">04 Listening</a><a href="#validation">05 Validation</a><a href="#review">06 Review</a></nav>
+<header><span class="brand">OctaveVU-Q <small>Studio / 2.2</small></span><span class="label">Alpha 5 &nbsp; / &nbsp; Stereo listening plan &nbsp; / &nbsp; Rev 3 &nbsp; / &nbsp; 23 Dec 2026</span></header>
+<nav aria-label="Contents"><a href="#references">Passages</a><a href="#signal">01 Signal</a><a href="#experiment">02 Experiment</a><a href="#engine">03 Engine</a><a href="#listening">04 Listening</a><a href="#validation">05 Validation</a><a href="#review">06 Review</a></nav>
 <div class="hero">
 <div class="label">Design brief &nbsp; / &nbsp; Stereo playback only</div>
 <h1>Give the band more room. Keep the singer in place.</h1>
@@ -50,10 +50,28 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <div class="card"><span class="key">01 &nbsp; Routing</span><h3>One stereo input</h3><p>Keep Coconut as configured. Take the direct sound and the analysis feed from the same frames inside OctaveVU-Q.</p></div>
 <div class="card"><span class="key">02 &nbsp; Inference</span><h3>Choose what excites the room</h3><p>Estimate which sounds can carry reflections. Preserve the direct mix and avoid repositioning performers.</p></div>
 <div class="card"><span class="key">03 &nbsp; Decision</span><h3>Make AI earn its place</h3><p>Use the same acoustic effect with and without neural guidance. Keep the simpler method if the preference disappears in a blind test.</p></div>
+<p class="note"><a href="./">Open the listening site</a> · <a href="research.html">Read the listening notes and Spatial measurements</a> · <a href="research.html#timing">Compare Direct and Adaptive</a></p>
 </div>
+<section id="references">
+<div class="label">Reference session &nbsp; / &nbsp; 3 of 8 heard</div>
+<h2>Which changes help, and what should stay in place?</h2>
+<p>One listener compared Direct and Adaptive at 60% and 100% Amount with Level Match on. The controls were visible. Two passages tested a specific improvement. Six others test whether the original placement and attacks survive. The first three observations are <a href="research.html#listening">listening notes</a>. The separate blind study below remains open.</p>
+<div class="grid">
+<div class="card"><span class="key">Improvement · Heard</span><h3>Misfits · Dig Up Her Bones</h3><p>Follow the riff across the vocal entrance. Does the guitar stay present around the listener while the voice stays forward?</p></div>
+<div class="card"><span class="key">Improvement · Heard</span><h3>Ramones · Bonzo Goes to Bitburg</h3><p>Follow the guitar when the harmonies enter. Does it gain depth, or do the voices and high percussion widen instead?</p></div>
+<div class="card"><span class="key">Preservation · Heard</span><h3>The Who · Eminence Front</h3><p>Track the repeating figure as the band enters. The listener heard livelier drums. Whether the synth and voice kept their positions remains open.</p></div>
+<div class="card"><span class="key">Preservation · Next</span><h3>Van Morrison · Into the Mystic</h3><p>Start just before the horns. Do they sound larger as they sustain, spread sideways, or both?</p></div>
+<div class="card"><span class="key">Preservation · Planned</span><h3>Taylor Swift with Bon Iver · exile</h3><p>Follow one voice into the overlap. Does the image grow taller, rise as a whole or simply sound more open?</p></div>
+<div class="card"><span class="key">Preservation · Planned</span><h3>blink-182 · ANTHEM PART 3</h3><p>Compare the opening drums with a dense chorus. Can you follow the snare attack and the singer’s consonants?</p></div>
+<div class="card"><span class="key">Preservation · Planned</span><h3>A Great Big World and Christina Aguilera · Say Something</h3><p>Listen from the exposed piano into the harmonies and strings. Does the voice stay close as the backing opens up?</p></div>
+<div class="card"><span class="key">Preservation · Planned</span><h3>The Maine, Taking Back Sunday and Charlotte Sands · Loved You A Little</h3><p>At the vocal handoff, can you follow each line? Can you also locate each singer?</p></div>
+</div>
+<p class="note">Use an authorized source for each recording. Log the edition, cue, seat and settings. Switch before the phrase, wait a second or two and compare the same moment. Record impressions before looking at measurements. Pause if playback drops out. No commercial recordings are provided.</p>
+</section>
 </div>
 <section id="signal">
-<div class="label">01 / Existing signal</div><h2>The reference is already on the same clock.</h2>
+<div class="label">01 / Existing signal</div><h2>Where do we measure the change?</h2>
+<p>For the new <a href="research.html#measurements">matched comparisons</a>, we used one stereo input and rendered each mode offline from identical frames. We measured the signal before and after Spatial, then checked level matching and limiting separately. The earlier two-stream example below illustrates routing only.</p>
 <p>Firefox sends Pandora to VBMatrix In 1. Coconut exposes that stereo signal as Out 1. OctaveVU-Q returns its processed pair to In 2. Coconut routes that pair to Creative ASIO Front L/R and mirrors it on Out 2 for measurement. Keep the direct route from In 1 to Creative disconnected.</p>
 <div class="grid">
 <div class="card"><span class="key">Use internally</span><h3>One timeline, two jobs</h3><p>Keep an unchanged copy of the spatial stage input and feed an analysis queue. A second copy of the same stereo feed has no new placement information. Two capture clients can add an offset or buffering mismatch.</p></div>
@@ -74,7 +92,7 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <tr><td>A · Direct</td><td>Spatial off, with all other processing unchanged.</td><td>Where do the singer, bass and instruments belong?</td></tr>
 <tr><td>B · Wide</td><td>Use the existing Alpha 4.1 Wide algorithm in isolation.</td><td>Does the familiar effect already solve the problem?</td></tr>
 <tr><td>C · Room</td><td>Use a filtered stereo room effect with conventional foreground detection and smooth level control. Include eligible mid content.</td><td>How much does acoustic simulation alone buy us?</td></tr>
-<tr><td>E · Inferred</td><td>Take the same stereo master as C and use a neural music model to estimate suitable backing content. Keep the room parameters and level budget fixed.</td><td>Can inference beat C while keeping the voice, bass and original panning intact?</td></tr>
+<tr><td>E · Adaptive</td><td>Feed the same virtual room as C. A neural network adjusts three levels from the stereo mix. Keep the room settings and level budget fixed.</td><td>Can listeners distinguish E from C and prefer it without losing vocal focus, bass or original placement?</td></tr>
 </tbody></table></div>
 <div class="call"><strong>Run A, B and C first.</strong> Use A to locate the original voice and instruments. Compare B with C to hear whether the room adds more than widening. Then compare C and E on exactly the same passage. Keep E only if the neural guidance adds audible value without damage.</div>
 <p class="note">The critical comparison is C versus E. Also compare at similar perceived room strength, so the louder or wetter version cannot win on intensity alone. Use a separate set of tracks for tuning.</p>
@@ -82,26 +100,27 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <h3>Separate tracks can help explain the result.</h3>
 <p>Keep the original letter D for continuity. It stays out of the listening controls and never blocks E. In an offline test, combine the original tracks into one fixed stereo input for C and E. D uses the same direct mix but feeds only selected backing tracks to the same room. Compare the added signal separately for lead or bass leakage. A second stereo copy and tracks estimated from the mix cannot serve as independent references.</p>
 <p><strong>Verified two-instrument example.</strong> In the MedleyDB sample, Phoenix’s “Lark On The Strand - Drummond Castle” includes acoustic guitar and flute tracks. Each checked file contains 7,811,926 stereo frames at 44.1 kHz. A 20-second in-memory blend from 12 to 32 seconds used equal 0.5 gains without clipping. Use that same blend as the direct reference, with the guitar alone feeding D’s room and the flute as the lead to protect. Apply the same conversion to 48 kHz on both tracks. The session notes flag microphone bleed. This tests selectivity on instruments and cannot establish vocal or bass isolation. The full archive transfer was incomplete. Both individual WAV files passed frame-count checks.</p>
-<p>For repeatable engineering checks, the existing 9.6-second demo generator can also expose its piano, bass and drum parts before mixing. Synthetic sources give exact timing for tests of delay, pan position and bass protection. Use recorded vocals for judging vocal quality.</p></div>
+<p>The recorded flute and guitar test found a negligible 0.02 dB difference in their relative energy in the reflections. See <a href="./#research">the original diagnostic</a>. The <a href="Listening-Test/Compare.html">20.2-second browser comparison</a> uses a synthesized piano trio. Use a suitable recording with vocals for judgments about a singer.</p>
 </section>
 <section id="engine">
-<div class="label">03 / Proposed signal path</div><h2>Keep the performance intact. Add the room separately.</h2>
-<p>Alpha 4.1 uses the stereo difference signal to excite its spatial effects. When both channels match, that source is silent. Alpha 5 can use some of the shared musical content to excite a room while leaving the lead vocal and low bass alone.</p>
+<div class="label">03 / Alpha 5 signal path</div><h2>How does the room enter the mix?</h2>
+<p>Alpha 4.1 uses the stereo difference signal to excite its spatial effects. When both channels match, that source is silent. Room and Adaptive in Alpha 5 can use filtered content shared by the two channels. Lead vocals can enter the reflections too.</p>
 <div class="grid">
-<div class="card"><span class="key">Direct path</span><h3>Preserve the mix</h3><p>Branch after warmth and EQ, before the current spatial stage and linked limiter. Keep matching delays for every comparison. Use one selected spatial algorithm at a time. Leave Monitor mode passive.</p></div>
-<div class="card"><span class="key">Analysis path</span><h3>Estimate a musical mask</h3><p>A small streaming model estimates how much energy in each time and frequency region belongs to accompaniment, vocals or bass. Apply soft, smoothed weights only to the room feed. Retain existing stereo placement.</p></div>
-<div class="card"><span class="key">Acoustic path</span><h3>Separate width from immersion</h3><p>Try quiet early reflections and a short, diffuse decay. Start with a 200–250 Hz high-pass on the added signal. Tune the reflection timing, damping and level with C on a separate set of stereo recordings. Lock those settings for E and for any optional D comparison.</p></div>
+<div class="card"><span class="key">Direct path</span><h3>Keep the original performance</h3><p>Spatial receives the stereo mix after warmth and EQ, ahead of the limiter. Direct leaves the other stages unchanged. Monitor remains passive.</p></div>
+<div class="card"><span class="key">Analysis path</span><h3>Choose three send levels</h3><p>Room uses conventional rules. Adaptive uses a 531-parameter network trained on synthetic mixtures. It updates three band weights every 10 ms and has no isolated instrument tracks.</p></div>
+<div class="card"><span class="key">Acoustic path</span><h3>Add early reflections and decay</h3><p>Both modes use the same room. The first reflections follow their input by 12.7 to 34.7 ms. Filtering reduces low bass in the added sound.</p></div>
 </div>
-<p><strong>Start with a mono-compatible option.</strong> Add the derived signal to the left and subtract it from the right. The addition cancels in a digital mono sum before gain or limiting. Inspect for hollow tone, excessive anticorrelation and position sensitivity. If this sounds unnatural, compare an independent left/right room response as a separate experiment and measure its mono impact.</p>
-<p><strong>Handle uncertainty explicitly.</strong> Reduce the addition when the recording already sounds spacious, the model is unsure, the singer comes forward or a hard pan is detected. Smooth changes across phrases. Leave deliberate mono alone by default. Make any mono expansion an explicit choice. High channel correlation alone cannot tell us what the producer intended.</p>
-<details open><summary>Real-time implementation boundaries</summary>
+<p><strong>Check mono and stereo separately.</strong> The added signal enters the two channels with opposite signs. It cancels in the digital mono sum before matching, yet can raise or lower the existing stereo difference. <a href="research.html#measurements">See the polarity and gate tests.</a></p>
+<p><strong>Check the room feed.</strong> Both modes use stereo cues to reduce the contribution on certain passages, including sustained mono and isolated hard pans. The gate can limit the effect even when Amount is high. A correlation reading alone cannot tell us what the producer intended.</p>
+<details><summary>Original engineering targets and implementation boundaries</summary>
 <p>The current engine processes up to 240 frames at 48 kHz, or 5 ms per full block. A separate worker can aggregate blocks. The audio callback must never wait on inference, allocate buffers for it, contact a service or depend on the Instruments window.</p>
 <p>Use bounded, preallocated buffers. Tag each block with its sample index and route generation. Account for resampling, analysis context, model lookahead, synthesis and scheduling. Reject stale or invalid results. On a miss, fade only the added sound toward zero while the time-aligned direct signal continues. Flush state on seek, route change or discontinuity.</p>
 <p>Begin with a proposed ceiling of 60 ms of extra processing delay for music playback. Measure end-to-end delay separately. Benchmark on CPU first, then the local GPU under both light and busy conditions. Test an NPU only if a supported device and compatible model are available. Require compatible model weights, documented licensing and a tested streaming runtime before integration.</p>
 </details>
 <p class="note">The Quadro RTX 5000 reported 16 GiB total and only 236–511 MiB free in two snapshots with other models resident. These are observations of a busy machine. No accelerator has passed a real-time test. Language models advise on the design and stay outside the playback path.</p>
 </section><section id="listening">
-<div class="label">04 / Listening protocol</div><h2>Listen for the space between the notes.</h2>
+<div class="label">04 / Proposed blind study</div><h2>Can listeners tell Room and Adaptive apart?</h2>
+<p>Keep this study separate from the eight named reference passages. The reference sessions explore what changes against Direct. The blind study tests whether neural guidance adds anything to the same room. Include a fixed controller as a separate control on vocal material.</p>
 <p>Start 10 inches back, where the stage has sounded most convincing. Repeat the critical trials at the desk. Keep the JBL crossover at 80 Hz, the Fosi controls, Windows volume and OctaveVU-Q settings fixed. The analog sub takes the stereo feed. There is no discrete LFE channel.</p>
 <ol>
 <li><strong>Prepare eight repeatable stereo excerpts.</strong> Use 15–25 seconds each of narrow jazz, centered pop vocal, sparse acoustic guitar, bass-heavy music, hard-panned instruments, a wide live recording, deliberate mono and a dry exposed vocal. Use continuous Pandora playback to check everyday listening, track transitions and stability. A change of phrase during live playback can disguise or exaggerate a difference.</li>
@@ -116,8 +135,8 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 </details>
 </section>
 <section id="validation">
-<div class="label">05 / Acceptance tests</div><h2>Pass the bench before live playback.</h2>
-<p>These are proposed engineering targets for this experiment. They have yet to be tested on an Alpha 5 build.</p>
+<div class="label">05 / Acceptance tests</div><h2>What still needs validation?</h2>
+<p>Alpha 5 has run in live listening sessions. The <a href="research.html">measurements to date</a> cover selected passages and synthetic checks. The targets below are a wider validation plan. Short listening passes cannot establish long-run stability.</p>
 <div class="scroll"><table><thead><tr><th>Check</th><th>Proposed test and decision</th></tr></thead><tbody>
 <tr><td>Transparent off</td><td>With the same settings and aligned delay, compare the disabled path with the Alpha 4.1 reference. Require sample agreement within floating-point tolerance. Exercise mute, bypass, snapshot changes and resets.</td></tr>
 <tr><td>Mono and bass</td><td>For the equal-and-opposite option, null the pre-limiter mono sum against the aligned reference. Aim for residual below −90 dBFS. Check post-chain mono separately. Keep 30–120 Hz energy within 0.5 dB on bass-active excerpts. Test left and right independently plus the sum.</td></tr>
@@ -126,8 +145,8 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <tr><td>Deadlines</td><td>Run a 30-minute test under normal load and another under contention with Instruments open. Log added delay, p50/p95/p99 worker times, missed frames, fallbacks and XRUNs. Require zero audio dropouts attributable to the feature and at least 99.9% on-time analysis frames under supported load. Report bypass time.</td></tr>
 <tr><td>Failure injection</td><td>Delay the worker, exhaust its queue, simulate unavailable acceleration and change devices. No freeze, replay of stale audio, duplicated signal, click or sudden gain jump. Show the fallback state honestly.</td></tr>
 </tbody></table></div>
-<p><strong>First deliverable after approval.</strong> Create a separate Alpha 5 branch and folder from 4.1 with an offline comparison harness for ordinary stereo files, matched excerpts and a blind selector. Keep 4.1 available unchanged. Prove acoustic value, then test model accuracy and deadlines in silent parallel analysis before enabling an audible neural return.</p>
-<p><strong>First live controls.</strong> Start with Off, Wide, Room and Adaptive, one Room Amount control, a spatial-only comparison key and explicit Ready, Limited and Fallback indicators. Keep test meters available in Instruments. Defer additional venues, automatic instrument panning and generative side synthesis until this comparison succeeds.</p>
+<p><strong>Current release.</strong> Studio 2.2 Alpha 5 offers Direct, Wide, Room and Adaptive. The browser comparison uses pre-rendered audio. A controlled listener preference for Adaptive on recorded voices has yet to be demonstrated.</p>
+<p><strong>Alpha 6 questions.</strong> Can the guitar gain depth while the voice stays focused? Can an indicator show analysis startup, fade completion and clearing separately from the estimated or measured signal-path delay? See the <a href="research.html#next">research proposals</a>.</p>
 </section>
 <section id="review">
 <div class="label">06 / Design review</div><h2>Five perspectives, one decision.</h2>
@@ -138,7 +157,7 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <tr><td>Ministral 3 14B</td><td>Separate inference from playback and handle missed deadlines gracefully. Test musical quality by listening and by music-specific measurements.</td></tr>
 <tr><td>Codex</td><td>Reviewed the 4.1 processing order, sampled the two Matrix feeds, checked GPU headroom and designed the stereo comparison and optional independent reference check.</td></tr>
 </tbody></table></div>
-<p class="note">The four external reviews were text-only through Claude Code and the LM Studio CLI. Gemma ran through LM Link, while Qwen and Ministral ran on local instances. The reviewers did not hear the stream. The proposed thresholds are engineering choices for this pilot. Revision 2 moves D entirely to optional developer testing.</p>
+<p class="note">The four external reviews were text-only through Claude Code and the LM Studio CLI. Gemma ran through LM Link, while Qwen and Ministral ran on local instances. The reviewers did not hear the stream. The proposed thresholds are engineering choices for this pilot. Revision 2 made D optional. Revision 3 adds the reference sessions, the current processing path and the findings so far.</p>
 <h3>Research behind the experiment</h3>
 <ol class="note">
 <li><a href="https://aes.org/publications/elibrary/elibrary-page/?id=18227">Uhle and Gampp, Mono-to-Stereo Upmixing, AES 2016</a>. A conventional foreground and background approach provides a credible baseline.</li>
@@ -150,5 +169,5 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 </ol>
 </section>
 </main>
-<footer>OctaveVU-Q Studio &nbsp; / &nbsp; Alpha 5 feasibility review &nbsp; / &nbsp; <a href="#top">Back to top</a></footer>
+<footer>OctaveVU-Q Studio &nbsp; / &nbsp; Alpha 5 &nbsp; / &nbsp; <a href="research.html">Research findings</a> &nbsp; / &nbsp; <a href="./">Listening site</a> &nbsp; / &nbsp; <a href="#top">Back to top</a></footer>
 </body></html>
