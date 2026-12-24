@@ -124,14 +124,19 @@ h1,h2{text-wrap:balance}
 #room code{font:14px var(--mono);overflow-wrap:anywhere;color:var(--mint)}
 @media(max-width:815px){#desk{gap:12px;padding:15px;grid-template-columns:1fr 1fr}#desk output{font-size:21px}#roomCaption{font-size:15px}}
 @media(max-width:390px){#desk small,#desk label{font-size:11px;letter-spacing:.5px}#desk{padding:10px}}
+.guideMenu{width:100%;border:0}
+.guideMenu summary{font-size:16px;padding:8px 0}
+.guideMenu nav{margin-top:10px}
 </style>
 <main id="top">
 <header><div class="wordmark"><span class="mark" aria-hidden="true"><i style="--h:43%"></i><i style="--h:67%"></i><i style="--h:100%"></i><i style="--h:77%"></i><i style="--h:53%"></i><i style="--h:31%"></i></span><span>OctaveVU-Q <b>Studio</b></span></div>
-<nav class="jump" aria-label="Guide sections"><a href="#listen">Listen</a><a href="#tour">Controls</a><a href="#instruments">Instruments</a><a href="#spatial">Spatial</a><a href="#room">Room</a><a href="#route">Routing</a><a href="#practice">Try it</a><a href="#help">Troubleshooting</a><a href="#bench">Bench tests</a><a href="#about">About</a></nav></header>
+<a class="back" href="./">← Studio overview</a>
+<details class="guideMenu"><summary>Guide contents</summary>
+<nav class="jump" aria-label="Guide sections"><a href="#listen">Listen</a><a href="#tour">Controls</a><a href="#instruments">Instruments</a><a href="#spatial">Spatial</a><a href="#room">Room</a><a href="#route">Routing</a><a href="#practice">Try it</a><a href="#help">Troubleshooting</a><a href="#bench">Bench tests</a><a href="#about">About</a></nav></details></header>
 <div class="intro">
 <div class="kicker">Listening room &nbsp; / &nbsp; Studio 2.2 Alpha 5 &nbsp; / &nbsp; Windows</div>
-<h1>What does OctaveVU-Q do?</h1>
-<p>OctaveVU-Q Studio lets you measure and shape stereo sound on Windows. <strong>Monitor</strong> shows the level of each channel and how the music spreads from bass to treble. <strong>Process</strong> lets you adjust that balance, add warmth, <a href="#spatial">shape the stereo image</a> and send the result to your speakers through a separate audio route. Use <a href="#instruments">Instruments</a> to explore a passage in detail. In <a href="#room">Room</a>, map your speakers and compare seats while the music plays.</p>
+<h1>Studio listening guide</h1>
+<p>Start with the electric piano loop. Listen for a change in the edge of each note, then watch what happens to the peaks. The guide contents above take you straight to individual controls, setup and bench tests.</p>
 </div>
 <section class="deck" id="listen" aria-label="Audio comparison">
 <div class="row"><h2>What does warmth add?</h2><button id="play">Play loop</button><div class="level"><label for="vol">Level</label><input type="range" id="vol" min="0" max="100" value="20"><output for="vol" id="pct">20%</output></div></div>

@@ -41,16 +41,12 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <body>
 <main id="top">
 <header><span class="brand">OctaveVU-Q <small>Studio / 2.2</small></span><span class="label">Alpha 5 &nbsp; / &nbsp; Stereo listening plan &nbsp; / &nbsp; Rev 3 &nbsp; / &nbsp; 23 Dec 2026</span></header>
-<nav aria-label="Contents"><a href="#references">Passages</a><a href="#signal">01 Signal</a><a href="#experiment">02 Experiment</a><a href="#engine">03 Engine</a><a href="#listening">04 Listening</a><a href="#validation">05 Validation</a><a href="#review">06 Review</a></nav>
+<nav aria-label="Contents"><a href="./">← Studio overview</a><a href="research.html">Research results</a><a href="#references">Passages</a><a href="#experiment">Controls</a><a href="#listening">Blind study</a><a href="#review">References</a></nav>
 <div class="hero">
-<div class="label">Design brief &nbsp; / &nbsp; Stereo playback only</div>
-<h1>Give the band more room. Keep the singer in place.</h1>
-<p class="intro">Can real-time neural inference make a stereo recording sound more spacious while preserving tone, vocal focus, bass and the decisions you can hear in the mix?</p>
-<div class="grid">
-<div class="card"><span class="key">01 &nbsp; Routing</span><h3>One stereo input</h3><p>Keep Coconut as configured. Take the direct sound and the analysis feed from the same frames inside OctaveVU-Q.</p></div>
-<div class="card"><span class="key">02 &nbsp; Inference</span><h3>Choose what excites the room</h3><p>Estimate which sounds can carry reflections. Preserve the direct mix and avoid repositioning performers.</p></div>
-<div class="card"><span class="key">03 &nbsp; Decision</span><h3>Make AI earn its place</h3><p>Use the same acoustic effect with and without neural guidance. Keep the simpler method if the preference disappears in a blind test.</p></div>
-<p class="note"><a href="./">Open the listening site</a> · <a href="research.html">Read the listening notes and Spatial measurements</a> · <a href="research.html#timing">Compare Direct and Adaptive</a></p>
+<div class="label">Listening plan &nbsp; / &nbsp; Windows stereo playback</div>
+<h1>Can listeners hear a benefit from Adaptive?</h1>
+<p class="intro">We’re comparing two ways of controlling the same virtual room. First, listen for changes worth testing. Then hide the labels, match levels and ask separately whether people can tell the versions apart and which they prefer.</p>
+<p class="note">Three of eight reference passages have listening notes. The blind study on vocals is still ahead. The <a href="#signal">signal path</a>, <a href="#engine">model design</a> and <a href="#validation">validation checks</a> describe how to run the comparison.</p>
 </div>
 <section id="references">
 <div class="label">Reference session &nbsp; / &nbsp; 3 of 8 heard</div>
@@ -68,7 +64,6 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 </div>
 <p class="note">Use an authorized source for each recording. Log the edition, cue, seat and settings. Switch before the phrase, wait a second or two and compare the same moment. Record impressions before looking at measurements. Pause if playback drops out. No commercial recordings are provided.</p>
 </section>
-</div>
 <section id="signal">
 <div class="label">01 / Existing signal</div><h2>Where do we measure the change?</h2>
 <p>For the new <a href="research.html#measurements">matched comparisons</a>, we used one stereo input and rendered each mode offline from identical frames. We measured the signal before and after Spatial, then checked level matching and limiting separately. The earlier two-stream example below illustrates routing only.</p>
@@ -100,7 +95,8 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 <h3>Separate tracks can help explain the result.</h3>
 <p>Keep the original letter D for continuity. It stays out of the listening controls and never blocks E. In an offline test, combine the original tracks into one fixed stereo input for C and E. D uses the same direct mix but feeds only selected backing tracks to the same room. Compare the added signal separately for lead or bass leakage. A second stereo copy and tracks estimated from the mix cannot serve as independent references.</p>
 <p><strong>Verified two-instrument example.</strong> In the MedleyDB sample, Phoenix’s “Lark On The Strand - Drummond Castle” includes acoustic guitar and flute tracks. Each checked file contains 7,811,926 stereo frames at 44.1 kHz. A 20-second in-memory blend from 12 to 32 seconds used equal 0.5 gains without clipping. Use that same blend as the direct reference, with the guitar alone feeding D’s room and the flute as the lead to protect. Apply the same conversion to 48 kHz on both tracks. The session notes flag microphone bleed. This tests selectivity on instruments and cannot establish vocal or bass isolation. The full archive transfer was incomplete. Both individual WAV files passed frame-count checks.</p>
-<p>The recorded flute and guitar test found a negligible 0.02 dB difference in their relative energy in the reflections. See <a href="./#research">the original diagnostic</a>. The <a href="Listening-Test/Compare.html">20.2-second browser comparison</a> uses a synthesized piano trio. Use a suitable recording with vocals for judgments about a singer.</p>
+<p>The recorded flute and guitar test found a negligible 0.02 dB difference in their relative energy in the reflections. The <a href="research.html#model">model tests</a> explain the control. The <a href="Listening-Test/Compare.html">20.2-second browser comparison</a> uses a synthesized piano trio. Use a suitable recording with vocals for judgments about a singer.</p>
+</div>
 </section>
 <section id="engine">
 <div class="label">03 / Alpha 5 signal path</div><h2>How does the room enter the mix?</h2>
@@ -169,5 +165,5 @@ footer{padding:0 0 32px}li{padding-bottom:7px}ol{padding-left:1.35em}
 </ol>
 </section>
 </main>
-<footer>OctaveVU-Q Studio &nbsp; / &nbsp; Alpha 5 &nbsp; / &nbsp; <a href="research.html">Research findings</a> &nbsp; / &nbsp; <a href="./">Listening site</a> &nbsp; / &nbsp; <a href="#top">Back to top</a></footer>
+<footer>OctaveVU-Q Studio &nbsp; / &nbsp; Alpha 5 &nbsp; / &nbsp; <a href="research.html">Research findings</a> &nbsp; / &nbsp; <a href="./">Studio overview</a> &nbsp; / &nbsp; <a href="#top">Back to top</a></footer>
 </body></html>

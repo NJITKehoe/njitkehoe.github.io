@@ -13,20 +13,14 @@ group('[data-path]', (_, button) => {
   const process = button.dataset.path === 'process';
   $('process').hidden = !process;
   $('monitor').hidden = process;
-  $('patchlabel').textContent = process ? 'VB-Audio Matrix Coconut · Process' : 'Windows loopback · Monitor';
 });
-const views = [
-  ['instruments', $('screen').alt, $('explain').textContent],
-  ['meters','Two VU meters above a fractional octave spectrum','Watch sustained levels on the needles and brief transients on the peak readouts. Monitor follows the selected source and opens no playback stream.'],
-  ['spatial','Spatial controls with Adaptive selected','In Process, compare Room with Adaptive at the same Amount. Check the master bypass first. The Change meter reports a signal difference, not a listener’s judgment.'],
-  ['room','Plan view of stereo speakers and two seats','Compare two listening positions ten inches apart. Moving a seat marker changes the geometry shown here and leaves the audio untouched.']
-];
-group('[data-view]', (i, btn) => {
-  const [anchor,alt,note] = views[i];
-  $('screen').src = $('full').href = 'images/' + btn.dataset.view + '.png';
+
+group('[data-view]', (_, button) => {
+  const {view, title, description, alt} = button.dataset;
+  $('screen').src = $('full').href = 'images/' + view + '.png';
   $('screen').alt = alt;
-  $('explain').textContent = note;
-  $('tourlink').href = 'OctaveVU-Q-Listening-Room.html#' + anchor;
+  $('question').textContent = title;
+  $('explain').textContent = description;
 });
 
 // Linear amplitude scale. Tick positions are shared with the live needle.
