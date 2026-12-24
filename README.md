@@ -8,7 +8,7 @@ Explore six projects in audio, distributed computing and applied AI, from a blin
 
 Can a stereo mix sound wider while the voice stays centered? Compare four versions of a piano trio, then [read the listening notes and measurements on three recordings with vocals](https://njitkehoe.github.io/OctaveVU-Q/research.html). A blind comparison on vocals remains open.
 
-[Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/) · [Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [See screenshots and research notes](OctaveVU-Q/README.md)
+[Launch OctaveVU-Q Studio](https://njitkehoe.github.io/OctaveVU-Q/) · [Take the blind test](https://njitkehoe.github.io/OctaveVU-Q/Listening-Test/Compare.html) · [See screenshots and research notes](OctaveVU-Q/README.md) · [Project credits](#octavevu-q-credits)
 
 ## HOOLIGAN
 
@@ -29,6 +29,20 @@ Should a research team reconsider a grant it ruled out last year? SCOUT began wi
 ## Focused Knowledge Domain AI
 
 How can students check an AI's answer against the sources used in their field? The first prototype focuses on life cycle assessment. A design student can ask whether a dataset for Portland cement covers all the materials in a concrete slab. AnythingLLM retrieves passages from course readings, and [lca-commons-mcp](#lca-commons-mcp) retrieves public inventory records. Both run in Docker. LM Studio runs the language model locally.
+
+## OctaveVU-Q credits
+
+**Mike Kehoe** conceived the project, directed the research and evaluated the sound. The listening impressions are his. The five AI collaborators contributed software, analysis and written reviews.
+
+| AI collaborator | Contribution |
+| --- | --- |
+| **OpenAI Codex (Otis)** | Built and tested the independent Studio application, trained the Adaptive room controller, ran the measurements and created the browser demos and illustrated tour. |
+| **Anthropic Claude Opus 5.5** | Built the original OctaveVU spectrum analyzer and VU meters. Claude Code later helped design the comparison between Room and Adaptive and suggested what to listen for in the demos. |
+| **Qwen4 35B A3B** | Proposed adjusting reflections separately across frequency bands. Recommended testing on unfamiliar music and stating the limits of the evidence up front. |
+| **Gemma 4 26B A4B** | Recommended matching loudness and timing for blind comparisons. Encouraged showing the controls before explaining the wiring. |
+| **Ministral 3 14B** | Advised keeping neural calculations separate from playback and testing what happens when they run late. Suggested grouping screenshots by task. |
+
+**LM Studio** ran Qwen, Gemma and Ministral for reviews. **LM Link** let the team send review questions to models running on other computers. During playback, Studio’s own 531-parameter neural network controls three reflection levels in Adaptive mode.
 
 ## Website files
 
